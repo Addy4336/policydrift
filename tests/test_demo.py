@@ -219,3 +219,14 @@ def test_provisional_dates_are_flagged() -> None:
     assert status == "provisional" and note
     assert svc.date_status("pm-mudra", "v2")[0] in {"confirmed", "provisional"}
     assert svc.date_status("no-such-scheme", "v1") == ("confirmed", None)
+
+
+def test_uncited_premise_correction_is_not_a_decline() -> None:
+    svc, client = _service()
+    client.complete = lambda request: LLMResponse(  # type: ignore[method-assign]
+        text="The passages do not mention a cut; the first loan was raised to Rs 15,000.",
+        provider="groq",
+        model="m",
+    )
+    out = svc.ask("Why was the SVANidhi first loan cut to Rs 5,000?", "en", date(2026, 11, 1))
+    assert not out["declined"] and out["citations"] and out["checks"]["uncited"]

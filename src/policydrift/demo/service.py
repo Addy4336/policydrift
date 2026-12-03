@@ -24,6 +24,7 @@ from typing import Any, Literal
 
 from policydrift.agents.mitigations import system_for
 from policydrift.citations import normalise_markers, validate
+from policydrift.citations.validate import strip_markers
 from policydrift.db import read_env_file
 from policydrift.demo.lexical import LexicalRetriever
 from policydrift.demo.routing import pick_scheme
@@ -39,6 +40,7 @@ from policydrift.retrieval.embed import (
     SentenceTransformerEmbedder,
 )
 from policydrift.retrieval.search import Filters, Retriever, load_chunks
+from policydrift.scoring.numbers import extract_numbers
 
 Language = Literal["en", "hi", "gu"]
 
@@ -338,7 +340,13 @@ class DemoService:
         cited = report.cited or []
         # A declined answer has no rule version, sources or change flags to show: listing the
         # scheme the router fell back to would suggest the answer came from it.
-        declined = not shown or answer_marked_declined or (says_no and not cited)
+        # A reply that says the premise is unsupported but states figures from the passages is a
+        # correction, not a decline, even when the model forgot to cite: keep its sources so the
+        # missing citations show as a warning instead of hiding the evidence.
+        states_figures = bool(extract_numbers(strip_markers(answer)))
+        declined = (
+            not shown or answer_marked_declined or (says_no and not cited and not states_figures)
+        )
         if declined:
             warnings = (
                 [m["not_covered"].format(n=len(self.registry))] if shown else [m["no_passage"]]
