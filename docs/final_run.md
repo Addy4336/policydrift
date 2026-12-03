@@ -1,5 +1,9 @@
 # Final test run: how to resume and finish
 
+**Since 2026-12-03 the run continues on GitHub Actions** (`.github/workflows/final-run.yml`): once a day after the Gemini quota resets, it runs `scripts/finish_final.py --once`, keeps answers in the Actions cache, and opens a pull request with `paper/test/` when all ten configs are done. It needs the repository secrets `GEMINI_API_KEY` and `GROQ_API_KEY`. Progress shows in each run's summary. Do not run the local driver at the same time: both would spend the same daily quota.
+
+The local instructions below still work.
+
 State at 2026-11-06: preregistration frozen (tag `prereg-freeze`), final configs in `configs/final/`, gpt-oss-20b dropped (see the deviation log in `docs/preregistration.md`). Ten configs remain: baseline R0-R3, M-a1, M-a2, M-b at R3 and M-c at R1, for `gemini-flash-lite` and `gemini-35-flash-lite`. Each config is run by `policydrift run configs/final/<name>.yaml --final`. The cache holds every answer already received, so a restart costs nothing.
 
 1. Run the driver. It waits until the Gemini daily quota resets (08:05 UTC, 13:35 IST), runs the ten configs (two models in parallel), reruns any config that has missing answers (quota errors), then scores every run, writes `paper/runs.test.yaml` and builds `paper/test/`. It can be stopped and restarted at any time; the cache keeps every answer already received.
