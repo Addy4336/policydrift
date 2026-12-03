@@ -33,6 +33,9 @@ export interface RuleVersion {
   version: string;
   effective_from: string | null;
   effective_to: string | null;
+  /** "provisional" when the registry says these dates are not yet checked against the primary order. */
+  date_status?: "confirmed" | "provisional";
+  date_note?: string | null;
 }
 
 export interface Conflict {

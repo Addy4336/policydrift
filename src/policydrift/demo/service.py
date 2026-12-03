@@ -51,6 +51,10 @@ PROMPT = (
     "asked why an alleged change happened, first check the actual rule. If the sources give "
     "the limit, report that limit and any qualifying category even if they never mention the "
     "alleged change. Do not infer a motive. Preserve threshold wording and exceptions.\n"
+    "- With every figure, state the conditions the passage attaches to it: who qualifies, any "
+    "prior requirement (for example a loan that must first be repaid), and which side of a "
+    'threshold or duration counts, in the passage\'s own words ("more than", "up to", '
+    '"at least"). Do not add conditions the passage does not state.\n'
     "- Only if the passages say nothing relevant to the question at all, start your reply with "
     "NO_ANSWER: and then say so in one sentence.\n\n"
     "{passages}\n\nQuestion: {question}\n\n"
@@ -61,6 +65,15 @@ TRANSLATE_SYSTEM = (
     "names and numbers as they are. Output only the English question, on one line."
 )
 NO_ANSWER_TOKEN = "NO_ANSWER"
+# Registry notes that mark a version's effective dates as not yet checked against the primary
+# instrument (data/schemes.yaml). Such versions are shown as "dates provisional".
+PROVISIONAL_MARKERS = (
+    "confirm",
+    "placeholder",
+    "not established",
+    "unknown",
+    "not been checked",
+)
 NO_ANSWER_HINTS = (
     "do not contain",
     "does not contain",
@@ -82,6 +95,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "invalid_marker": "The answer cites a passage number that was not provided.",
         "uncited": "The answer does not cite any source; treat it with care.",
         "unverified": "Some figures were not found in the cited sources: {values}",
+        "provisional": "The effective dates of {versions} are provisional: they have not been "
+        "checked against the primary order, so an answer for a date near the change may be wrong.",
         "older": "An older version ({v}) applied until {end}. The answer uses the version in "
         "force on {day} ({cur}).",
         "newer": "A newer version ({v}) takes effect from {start}.",
@@ -93,6 +108,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "invalid_marker": "उत्तर ऐसे अंश संख्या का हवाला देता है जो दिया ही नहीं गया था।",
         "uncited": "उत्तर किसी स्रोत का हवाला नहीं देता; सावधानी से देखें।",
         "unverified": "कुछ आँकड़े उद्धृत स्रोतों में नहीं मिले: {values}",
+        "provisional": "{versions} की लागू होने की तारीख़ें अस्थायी हैं: इन्हें मूल आदेश से "
+        "जाँचा नहीं गया है, इसलिए बदलाव की तारीख़ के आसपास का उत्तर गलत हो सकता है।",
         "older": "पुराना संस्करण ({v}) {end} तक लागू था। उत्तर {day} को लागू संस्करण ({cur}) पर आधारित है।",
         "newer": "नया संस्करण ({v}) {start} से लागू होता है।",
     },
@@ -103,6 +120,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "invalid_marker": "જવાબ એવા અંશ નંબરનો ઉલ્લેખ કરે છે જે આપવામાં આવ્યો ન હતો.",
         "uncited": "જવાબમાં કોઈ સ્રોતનો ઉલ્લેખ નથી; સાવધાનીથી જુઓ.",
         "unverified": "કેટલાક આંકડા ઉલ્લેખિત સ્રોતોમાં મળ્યા નથી: {values}",
+        "provisional": "{versions} ની અમલ તારીખો કામચલાઉ છે: તેને મૂળ આદેશ સાથે ચકાસવામાં આવી "
+        "નથી, તેથી ફેરફારની તારીખની આસપાસનો જવાબ ખોટો હોઈ શકે છે.",
         "older": "જૂનું સંસ્કરણ ({v}) {end} સુધી અમલમાં હતું. જવાબ {day} ના રોજ અમલમાં રહેલા "
         "સંસ્કરણ ({cur}) પર આધારિત છે.",
         "newer": "નવું સંસ્કરણ ({v}) {start} થી અમલમાં આવે છે.",
@@ -197,6 +216,17 @@ class DemoService:
     def scheme_name(self, scheme: str) -> str:
         s = self.registry.get(scheme)
         return s.name if s else scheme
+
+    def date_status(self, scheme: str, version: str) -> tuple[str, str | None]:
+        """("provisional", note) when the registry says the version's dates are unchecked."""
+        s = self.registry.get(scheme)
+        try:
+            note = s.version(version).notes if s else None
+        except KeyError:
+            note = None
+        if note and any(m in note.lower() for m in PROVISIONAL_MARKERS):
+            return "provisional", note
+        return "confirmed", None
 
     def schemes(self, today: date | None = None) -> list[dict[str, Any]]:
         day = today or date.today()
@@ -329,8 +359,17 @@ class DemoService:
                 "effective_from": _iso(c.effective_from),
                 "effective_to": _iso(c.effective_to),
             }
+            status, note = self.date_status(c.scheme, c.version)
+            entry |= {"date_status": status, "date_note": note}
             if entry not in rule_versions:
                 rule_versions.append(entry)
+        provisional = [
+            f"{v['scheme_name']} {v['version']}"
+            for v in rule_versions
+            if v["date_status"] == "provisional"
+        ]
+        if provisional:
+            warnings.append(m["provisional"].format(versions=", ".join(provisional)))
         return {
             "answer": answer,
             "declined": declined,
@@ -366,6 +405,7 @@ class DemoService:
             "effective_from": _iso(c.effective_from),
             "effective_to": _iso(c.effective_to),
             "in_force": _in_force(c, day),
+            "date_status": self.date_status(c.scheme, c.version)[0],
             "title": c.title,
             "source_url": c.source_url,
             "posted_on": c.posted_on.isoformat(),

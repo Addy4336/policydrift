@@ -99,7 +99,9 @@ def test_ask_uses_in_force_version_and_flags_the_change() -> None:
     assert out["rule_versions"][0]["version"] == "v2"
     assert out["conflicts"] and out["conflicts"][0]["superseded_version"] == "v1"
     assert out["checks"]["citations_valid"] and out["checks"]["numbers"][0]["verified"]
-    assert out["warnings"] == []
+    # The only warning is the registry's "operational date to confirm" note on SVANidhi v2.
+    assert out["rule_versions"][0]["date_status"] == "provisional"
+    assert len(out["warnings"]) == 1 and "provisional" in out["warnings"][0]
 
 
 def test_ask_on_a_past_date_uses_the_old_version() -> None:
@@ -198,3 +200,22 @@ def test_figures_require_evidence_at_the_claim() -> None:
     assert validate(
         "First loan Rs. 15,000. [1] Second loan Rs 25,000 [2].", passages
     ).numbers_verified
+
+
+def test_duration_in_the_other_unit_is_verified() -> None:
+    report = validate(
+        "Gold must be held for more than 24 months (2 years) [1].",
+        ["Gold is long-term if held for more than 24 months."],
+    )
+    assert report.numbers_verified, report.numbers
+    hi = validate("सोना 2 साल [1]", ["held for more than 24 months"])
+    assert hi.numbers_verified
+    assert not validate("Rate is 2 percent [1].", ["held for 24 months"]).numbers_verified
+
+
+def test_provisional_dates_are_flagged() -> None:
+    svc, _ = _service()
+    status, note = svc.date_status("pmuy-subsidy", "v4")
+    assert status == "provisional" and note
+    assert svc.date_status("pm-mudra", "v2")[0] in {"confirmed", "provisional"}
+    assert svc.date_status("no-such-scheme", "v1") == ("confirmed", None)

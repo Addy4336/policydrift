@@ -72,6 +72,9 @@ _DATES = re.compile(
 )
 
 
+_DURATION = re.compile(r"\b(?:years?|months?)\b|वर्ष|साल|महीन|माह|વર્ષ|મહિન", re.IGNORECASE)
+
+
 def strip_markers(answer: str) -> str:
     """The answer without citation markers and dates (for checking figures)."""
     return _DATES.sub(" ", _MARKER.sub(" ", answer))
@@ -106,6 +109,14 @@ def validate(
         local = [i for i in cited_ids(claim) if i in passage_numbers]
         for value in extract_numbers(strip_markers(claim)):
             hits = {i for i in local if any(same_value(n, value) for n in passage_numbers[i])}
+            if not hits and _DURATION.search(claim):
+                # "24 months (2 years)": a duration restated in the other unit is the same claim.
+                hits = {
+                    i
+                    for i in local
+                    for n in passage_numbers[i]
+                    if same_value(n, value * 12) or same_value(n * 12, value)
+                }
             evidence.setdefault(value, set()).update(hits)
             if not hits:
                 unsupported.add(value)

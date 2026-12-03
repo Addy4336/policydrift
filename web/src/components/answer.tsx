@@ -164,7 +164,11 @@ export function RuleVersionPanel({ versions, asOf, ctx }: { versions: RuleVersio
                   ) : (
                     <Badge>{t.notInForce}</Badge>
                   )}
+                  {v.date_status === "provisional" ? <Badge tone="warn">{t.datesProvisional}</Badge> : null}
                 </div>
+                {v.date_status === "provisional" ? (
+                  <p className="text-xs leading-relaxed text-muted">{t.datesProvisionalHelp}</p>
+                ) : null}
                 <dl className="tnum grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
                   <dt className="text-muted">{t.effectiveFrom}</dt>
                   <dd>{v.effective_from ? formatDate(v.effective_from, lang) : t.unknownStart}</dd>
