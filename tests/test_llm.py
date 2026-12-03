@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
@@ -158,3 +159,11 @@ def test_provider_payloads_keep_keys_out_of_urls_and_parse_replies() -> None:
         2,
         "v9",
     )
+
+
+def test_shared_cache_across_request_threads(tmp_path: Path) -> None:
+    client = _client(tmp_path, httpx.MockTransport(lambda r: _groq_ok()))
+    requests = [_req(prompt=str(i)) for i in range(12)]
+    with ThreadPoolExecutor(4) as pool:
+        assert all(r.text == "hi" for r in pool.map(client.complete, requests))
+        assert all(r.cached for r in pool.map(client.complete, requests))

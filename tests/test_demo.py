@@ -124,6 +124,7 @@ def test_api_endpoints(monkeypatch: Any) -> None:
     )
     assert r.status_code == 200 and r.json()["language"] == "hi"
     assert client.post("/api/ask", json={"question": "x"}).status_code == 422
+    assert client.post("/api/ask", json={"question": "    "}).status_code == 422
     schemes = client.get("/api/schemes").json()
     assert any(s["id"] == "pm-svanidhi" for s in schemes)
     assert set(client.get("/api/examples").json()) == {"en", "hi", "gu"}
@@ -169,3 +170,31 @@ def test_no_answer_token_is_detected_and_stripped() -> None:
     )
     out = svc.ask("Shipping rules 2026?", "gu", date(2026, 11, 1))
     assert out["declined"] and out["answer"].startswith("આપેલ") and out["rule_versions"] == []
+
+
+def test_no_evidence_is_a_decline() -> None:
+    svc, client = _service()
+    out = svc.ask("First loan?", "en", date(2015, 1, 1))
+    assert out["declined"] and out["answer"] and not client.requests
+    assert not out["citations"] and not out["rule_versions"]
+
+
+def test_explicit_decline_with_marker_has_no_attribution() -> None:
+    svc, client = _service()
+    client.complete = lambda request: LLMResponse(  # type: ignore[method-assign]
+        text="NO_ANSWER: This document [1] does not say.", provider="groq", model="m"
+    )
+    out = svc.ask("Shipping law?", "en", date(2026, 11, 1))
+    assert out["declined"] and not out["citations"] and not out["rule_versions"]
+    assert "[1]" not in out["answer"]
+
+
+def test_figures_require_evidence_at_the_claim() -> None:
+    passages = ["First loan Rs 15,000.", "Second loan Rs 25,000."]
+    swapped = validate("First loan Rs. 25,000 [1]. Second loan Rs 15,000 [2].", passages)
+    assert not any(n.verified for n in swapped.numbers)
+    repeated = validate("First loan Rs. 15,000. [1] Another loan is Rs 15,000.", passages)
+    assert not repeated.numbers_verified
+    assert validate(
+        "First loan Rs. 15,000. [1] Second loan Rs 25,000 [2].", passages
+    ).numbers_verified

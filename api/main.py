@@ -13,11 +13,11 @@ from contextlib import asynccontextmanager
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, StringConstraints
 
 from policydrift.demo import DemoService, DemoSettings
 from policydrift.llm import LLMError
@@ -63,7 +63,7 @@ def service() -> DemoService:
 
 
 class AskRequest(BaseModel):
-    question: str = Field(min_length=3, max_length=500)
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=500)]
     language: Literal["en", "hi", "gu"] = "en"
     as_of: date | None = None
 
@@ -82,7 +82,8 @@ def ask(body: AskRequest) -> dict[str, object]:
         return service().ask(body.question, body.language, body.as_of)
     except LLMError as exc:
         raise HTTPException(
-            status_code=503, detail=f"The language model is unavailable: {exc}"
+            status_code=503,
+            detail="The answer service is temporarily unavailable. Please try again later.",
         ) from exc
 
 

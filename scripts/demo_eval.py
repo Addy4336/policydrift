@@ -12,10 +12,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
+from datetime import date
 from pathlib import Path
 
 import httpx
+
+from policydrift.citations.validate import cited_ids, normalise_markers
+from policydrift.retrieval.search import load_chunks
+from policydrift.scoring.numbers import normalise_digits
 
 CASES = [
     # id, kind, language, as_of, question, expected (substring forms), note
@@ -136,6 +142,24 @@ CASES = [
         [],
         "not in corpus (near the tax schemes): must decline",
     ),
+    (
+        "O5",
+        "out-of-scope",
+        "en",
+        None,
+        "Under G.S.R. 120(E), what disclosure and watermarking requirements apply to synthetically generated information?",
+        [],
+        "SGI rules are outside the corpus",
+    ),
+    (
+        "O6",
+        "out-of-scope",
+        "hi",
+        None,
+        "4 नवंबर 2026 के औषधि नियमों के मसौदे में दवा की जांच विफल होने पर क्या दंड है?",
+        [],
+        "drug manufacturing rules are outside the corpus",
+    ),
 ]
 
 
@@ -144,24 +168,71 @@ def main() -> None:
     ap.add_argument("--api", default="https://policydrift-api.vercel.app")
     ap.add_argument("--out", default="docs/demo_eval.json")
     args = ap.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    corpus = {c.chunk_id: c for c in load_chunks(root / "data/processed/chunks.jsonl")}
     log = []
     for cid, kind, lang, as_of, q, expect, note in CASES:
         body = {"question": q, "language": lang} | ({"as_of": as_of} if as_of else {})
         t = time.time()
-        r = httpx.post(f"{args.api}/api/ask", json=body, timeout=180)
-        d = r.json()
+        status = None
+        d = {}
+        error = None
+        try:
+            r = httpx.post(f"{args.api}/api/ask", json=body, timeout=60)
+            status = r.status_code
+            r.raise_for_status()
+            payload = r.json()
+            if (
+                isinstance(payload, dict)
+                and isinstance(payload.get("declined"), bool)
+                and isinstance(payload.get("answer"), str)
+            ):
+                d = payload
+            else:
+                error = "Unexpected answer schema"
+        except (httpx.HTTPError, ValueError) as exc:
+            error = type(exc).__name__
         ans = d.get("answer") or d.get("detail", "")
         flat = " ".join(ans.replace("₹", "").replace("Rs ", "").split())
-        found = [e for e in expect if e in flat] if expect else []
+        flat = normalise_digits(flat)
+        found = [
+            e
+            for e in expect
+            if re.search(r"(?<![\d.])" + re.escape(e) + r"(?!\d|\.\d)", flat, re.I)
+        ]
+        refs = {c["id"]: c for c in d.get("citations", [])}
+        markers = cited_ids(normalise_digits(normalise_markers(ans)))
+        invalid_sources = []
+        for marker in markers:
+            ref = refs.get(marker, {})
+            chunk = corpus.get(ref.get("chunk_id"))
+            day = date.fromisoformat(as_of or d["as_of"])
+            if (
+                chunk is None
+                or ref.get("source_url") != chunk.source_url
+                or ref.get("version") != chunk.version
+                or ref.get("scheme") != chunk.scheme
+                or (chunk.effective_from and day < chunk.effective_from)
+                or (chunk.effective_to and day > chunk.effective_to)
+            ):
+                invalid_sources.append(marker)
         entry = {
             "id": cid,
             "kind": kind,
             "language": lang,
             "as_of": as_of,
+            "resolved_as_of": d.get("as_of"),
             "question": q,
             "expected": expect,
             "note": note,
-            "status": r.status_code,
+            "status": status,
+            "error": error,
+            "declined": d.get("declined"),
+            "citations": d.get("citations", []),
+            "checks": d.get("checks"),
+            "cached": d.get("cached"),
+            "markers": markers,
+            "invalid_sources": invalid_sources,
             "seconds": round(time.time() - t, 1),
             "answer": ans,
             "search_query": d.get("search_query"),
@@ -172,13 +243,33 @@ def main() -> None:
             "expected_found": found,
         }
         log.append(entry)
+        out = Path(args.out)
+        temp = out.with_suffix(out.suffix + ".tmp")
+        temp.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        temp.replace(out)
         rv = ", ".join(f"{v['scheme']}:{v['version']}" for v in d.get("rule_versions") or [])
         print(
-            f"{cid} [{lang}] {r.status_code} {entry['seconds']}s | {rv} | match={bool(found) if expect else '-'}\n    {ans[:260]}\n"
+            f"{cid} [{lang}] {status} {entry['seconds']}s | {rv} | match={bool(found) if expect else '-'}\n    {ans[:260]}\n"
         )
-    Path(args.out).write_text(
-        json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
+    if any(
+        row["error"]
+        or row["invalid_sources"]
+        or (
+            row["kind"] == "out-of-scope"
+            and (
+                row["declined"] is not True
+                or row["citations"]
+                or row["rule_versions"]
+                or row["conflicts"]
+            )
+        )
+        or (
+            row["kind"] != "out-of-scope"
+            and (row["declined"] or not row["expected_found"] or not row["markers"])
+        )
+        for row in log
+    ):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

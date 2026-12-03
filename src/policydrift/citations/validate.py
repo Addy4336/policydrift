@@ -4,7 +4,7 @@ An answer cites passages with markers such as ``[1]`` or ``[2, 3]``. Validation 
 
 - every marker points at a passage that was actually shown to the model,
 - the answer cites at least one passage (unless it says the passages do not answer it),
-- every figure in the answer appears in at least one cited passage.
+- every figure appears in a passage cited in the same sentence or list line.
 
 The figure check reuses the benchmark's number normaliser, so lakh/crore wording and Devanagari
 or Gujarati digits are compared as numbers.
@@ -89,18 +89,29 @@ def validate(
     ids = cited_ids(normalise_digits(answer))
     valid = [i for i in ids if 1 <= i <= len(passages)]
     invalid = [i for i in ids if not 1 <= i <= len(passages)]
-    body = strip_markers(normalise_digits(answer))
-    numbers: list[NumberCheck] = []
-    targets = valid or list(range(1, len(passages) + 1))  # uncited: look in every passage
-    passage_numbers = {i: extract_numbers(passages[i - 1]) for i in targets}
-    seen: set[float] = set()
-    for value in extract_numbers(body):
-        if value in seen:
-            continue
-        seen.add(value)
-        hits = [i for i in targets if any(same_value(n, value) for n in passage_numbers[i])]
-        numbers.append(
-            NumberCheck(value=_format(value), verified=bool(hits and valid), cited_in=hits)
-        )
+    # Allow a marker immediately after a sentence terminator ("The limit is 20. [1]").
+    # Folding it before the terminator keeps it with the claim it qualifies.
+    text = re.sub(
+        r"([.!?।])[^\S\n]*(\[[\d,;\s]+\](?:[ \t]*\[[\d,;\s]+\])*)",
+        r" \2\1",
+        normalise_digits(answer),
+    )
+    # Periods inside amounts and the common currency abbreviation are not claim boundaries.
+    text = re.sub(r"\bRs\.", "Rs", text, flags=re.I)
+    claims = re.split(r"(?<=[.!?।])\s+|\n+", text)
+    passage_numbers = {i: extract_numbers(passages[i - 1]) for i in valid}
+    evidence: dict[float, set[int]] = {}
+    unsupported: set[float] = set()
+    for claim in claims:
+        local = [i for i in cited_ids(claim) if i in passage_numbers]
+        for value in extract_numbers(strip_markers(claim)):
+            hits = {i for i in local if any(same_value(n, value) for n in passage_numbers[i])}
+            evidence.setdefault(value, set()).update(hits)
+            if not hits:
+                unsupported.add(value)
+    numbers = [
+        NumberCheck(value=_format(value), verified=value not in unsupported, cited_in=sorted(hits))
+        for value, hits in evidence.items()
+    ]
     uncited = not valid and not says_no_answer and bool(answer.strip())
     return CitationReport(cited=valid, invalid_markers=invalid, uncited=uncited, numbers=numbers)

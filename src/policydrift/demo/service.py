@@ -47,7 +47,10 @@ PROMPT = (
     "it comes from in square brackets, for example [1] or [2]. Use only these passages; do not "
     "guess.\n"
     "- If the question assumes a figure or change that the passages contradict, correct it: say "
-    "the assumption is not supported and state what the passages say, with citations.\n"
+    "the assumption is not supported and state what the passages say, with citations. When "
+    "asked why an alleged change happened, first check the actual rule. If the sources give "
+    "the limit, report that limit and any qualifying category even if they never mention the "
+    "alleged change. Do not infer a motive. Preserve threshold wording and exceptions.\n"
     "- Only if the passages say nothing relevant to the question at all, start your reply with "
     "NO_ANSWER: and then say so in one sentence.\n\n"
     "{passages}\n\nQuestion: {question}\n\n"
@@ -266,7 +269,7 @@ class DemoService:
         warnings: list[str] = []
         m = MESSAGES[language]
         if not shown:
-            answer, cached = "", False
+            answer, cached = m["no_passage"], False
             warnings.append(m["no_passage"])
         else:
             request = LLMRequest(
@@ -289,10 +292,9 @@ class DemoService:
 
         # The prompt asks the model to mark a decline with a fixed token, which is more reliable
         # than matching wording in three languages; the phrase list is a fallback.
-        says_no = answer.lstrip().upper().startswith(NO_ANSWER_TOKEN) or any(
-            h in answer.lower() for h in NO_ANSWER_HINTS
-        )
-        if answer.lstrip().upper().startswith(NO_ANSWER_TOKEN):
+        answer_marked_declined = answer.lstrip().upper().startswith(NO_ANSWER_TOKEN)
+        says_no = answer_marked_declined or any(h in answer.lower() for h in NO_ANSWER_HINTS)
+        if answer_marked_declined:
             answer = answer.lstrip()[len(NO_ANSWER_TOKEN) :].lstrip(" :").strip()
         report = validate(answer, [c.text for c in shown], says_no_answer=says_no)
         if report.invalid_markers:
@@ -306,12 +308,18 @@ class DemoService:
         cited = report.cited or []
         # A declined answer has no rule version, sources or change flags to show: listing the
         # scheme the router fell back to would suggest the answer came from it.
-        declined = says_no and not cited
+        declined = not shown or answer_marked_declined or (says_no and not cited)
         if declined:
-            warnings = [m["not_covered"].format(n=len(self.registry))]
+            warnings = (
+                [m["not_covered"].format(n=len(self.registry))] if shown else [m["no_passage"]]
+            )
+            if cited:
+                answer = warnings[0]
+            cited = []
+            report = validate(answer, [], says_no_answer=True)
             shown, others = [], []
         citations = [self._citation(i, shown[i - 1], day) for i in range(1, len(shown) + 1)]
-        used = [shown[i - 1] for i in cited] or shown[:1]
+        used = [shown[i - 1] for i in cited]
         rule_versions: list[dict[str, Any]] = []
         for c in used:
             entry = {
