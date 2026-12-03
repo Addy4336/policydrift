@@ -51,6 +51,14 @@ def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    # Link the folder to the Vercel project, so `vercel deploy` updates policydrift-api instead
+    # of creating a new project named after the folder.
+    (OUT / ".vercel").mkdir()
+    (OUT / ".vercel" / "project.json").write_text(
+        '{"projectId": "prj_odeTgV16PyA57ywK63AVD0SZtnWy", '
+        '"orgId": "team_xcDXy3sCGoHAP4axybBhbQOb", "projectName": "policydrift-api"}\n',
+        encoding="utf-8",
+    )
     shutil.copytree(
         ROOT / "src" / "policydrift",
         OUT / "policydrift",

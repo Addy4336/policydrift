@@ -1,0 +1,1764 @@
+[
+ {
+  "id": "A1",
+  "kind": "in-scope",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "How many days of guaranteed work does the rural employment guarantee law now give each household in a year?",
+  "expected": [
+   "125"
+  ],
+  "note": "current v2; old 100",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:003",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "The Act provides a statutory guarantee of not less than 125 days of wage employment per rural household in each financial year to households whose adult members volunteer to undertake unskilled manual work (Section 5(1)). This enhancement over the earlier 100-day entitlement significantly strengthens livelihood security, predictability of work, and income stability for rural households, while also enabling them to…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:010",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "The Act does not dilute the right to demand employment. On the contrary, Section 5(1) places a clear statutory obligation on the Government to provide not less than 125 days of guaranteed wage employment to eligible rural households. The expansion of guaranteed days, together with strengthened accountability and grievance redressal mechanisms, reinforces the enforceability of this right. Normative Funding and…"
+   },
+   {
+    "id": 3,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:009",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "The Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025 represents a decisive step towards renewing and strengthening India’s rural employment framework in line with the vision of Viksit Bharat @2047. By enhancing the statutory wage employment guarantee to 125 days per financial year, the Act reinforces the right to demand employment while deepening decentralised, participatory governance.…"
+   },
+   {
+    "id": 4,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:000",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "The President of India has given assent to the Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025 marking a significant milestone in the transformation of rural employment policy. The Act enhances the statutory wage employment guarantee to 125 days per financial year for rural households and seeks to advance empowerment, inclusive growth, convergence of development initiatives…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:013",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "The passage of the Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025 represents a significant renewal of India’s rural employment guarantee. By expanding statutory employment to 125 days, embedding decentralised and participatory planning, strengthening accountability, and institutionalising convergence and saturation-based development, the Act repositions rural employment as a strategic…"
+   },
+   {
+    "id": 6,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:011",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "The Act does not centralise planning or execution. Sections 16 to 19 vest planning, implementation and monitoring authority in Panchayats, Programme Officers and District authorities at appropriate tiers. What is integrated at the national level is visibility, coordination and convergence, not local decision-making. Employment and Asset Creation The Act enshrines an enhanced statutory livelihood guarantee of 125…"
+   },
+   {
+    "id": 7,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:004",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "To facilitate adequate availability of agricultural labour during peak sowing and harvesting seasons, the Act empowers States to notify an aggregated pause period aggregating to sixty days in a financial year (Section 6). The full 125-day employment guarantee remains intact, to be provided during the remaining period, ensuring a calibrated balance that supports both agricultural productivity and worker security.…"
+   },
+   {
+    "id": 8,
+    "chunk_id": "rural-employment-guarantee:v2:en:2207187:002",
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "President gives assent to Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB—G RAM G) Bill, 2025",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207187",
+    "posted_on": "2025-12-21",
+    "ministry": "Ministry of Rural Development",
+    "excerpt": "Anchored in the principles of empowerment, growth, convergence and saturation, the Act seeks to transform rural employment from a standalone welfare intervention into an integrated instrument of development. It strengthens income security for rural households, modernises governance and accountability, and links wage employment with the creation of durable and productive rural assets, thereby laying the foundation…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "125",
+     "verified": true,
+     "cited_in": [
+      1
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   1
+  ],
+  "invalid_sources": [],
+  "seconds": 2.3,
+  "answer": "The law now guarantees not less than 125 days of wage employment per rural household in each financial year [1]. This statutory entitlement applies to households whose adult members volunteer to undertake unskilled manual work.",
+  "search_query": "How many days of guaranteed work does the rural employment guarantee law now give each household in a year?",
+  "rule_versions": [
+   {
+    "scheme": "rural-employment-guarantee",
+    "scheme_name": "Rural employment guarantee (MGNREGA, then VB-G RAM G)",
+    "version": "v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "date_status": "confirmed",
+    "date_note": null
+   }
+  ],
+  "conflicts": [
+   "An older version (v1) applied until 2026-06-30. The answer uses the version in force on 2026-12-03 (v2)."
+  ],
+  "numbers": [
+   {
+    "value": "125",
+    "verified": true,
+    "cited_in": [
+     1
+    ]
+   }
+  ],
+  "warnings": [],
+  "expected_found": [
+   "125"
+  ]
+ },
+ {
+  "id": "A2",
+  "kind": "in-scope",
+  "language": "hi",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "सूचीबद्ध शेयरों पर अल्पकालिक पूंजीगत लाभ (धारा 111A) पर अभी कर की दर क्या है?",
+  "expected": [
+   "20"
+  ],
+  "note": "current 20%; old 15%",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "capital-gains:v2:en:2036604:003",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Rate for short-term STT paid listed equity, Equity oriented mutual fund and units of business trust (Section 111A) has increased from 15 to 20%. Similarly the rate for these assets for long-term (S. 112A) has increased from 10 to 12.5%. Q7. Is there any change in the exemption limit for long-term capital gains under section 112A which was earlier one lakh Rs.? Ans. Yes. The exemption limit of 1 lakh for LTCG…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "capital-gains:v2:en:2036604:002",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The holding period of all listed assets will be now one year. Therefore, for listed units of business trusts (ReITs, InVITs) holding period is reduced from 36 months to 12 months. The holding period of gold, unlisted securities (other than unlisted shares) is also reduced from 36 months to 24 months. Q5. What about the holding period of immovable property and unlisted shares? Ans. The holding period of…"
+   },
+   {
+    "id": 3,
+    "chunk_id": "capital-gains:v2:en:2035596:000",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "CAPITAL GAINS TAXATION SIMPLIFIED AND RATIONALISED",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035596",
+    "posted_on": "2024-07-23",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Simplification and Rationalization of the Capital Gains Tax was one of the key focus areas of the Union Budget 2024-25, presented by the Union Finance and Corporate Affairs Minister Smt. Nirmala Sitharaman in the Parliament today. As proposed by Smt. Sitharaman, short term gains on certain financial assets shall henceforth attract a tax rate of 20 per cent, while that on all other financial assets and all…"
+   },
+   {
+    "id": 4,
+    "chunk_id": "capital-gains:v2:en:2035596:001",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "CAPITAL GAINS TAXATION SIMPLIFIED AND RATIONALISED",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035596",
+    "posted_on": "2024-07-23",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Finance Minister proposed that the long term gains on all financial and non-financial assets will attract a tax rate of 12.5 per cent. For the benefit of the lower and middle-income classes, she proposed to increase the limit of exemption of capital gains on certain financial assets from ₹ 1lakh to ₹ 1.25 lakh per year. She stated that the listed financial assets held for more than a year will be classified as long…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "capital-gains:v2:en:2036604:004",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The rate for other long-term capital gains on all assets has been rationalized to 12.5% without indexation (Section 112). This rate was earlier 20% with indexation. This will ease in simplifying the taxation of capital gains and their easy computation. Q9. Who will benefit by change in rate from 20% (with indexation) to 12.5% (without indexation)? Ans. The reduction in the rate will benefit all category of…"
+   },
+   {
+    "id": 6,
+    "chunk_id": "capital-gains:v2:en:2036604:005",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Yes. The roll over benefits remain the same as earlier. There is no change in roll over benefits already available under the IT Act. Therefore, taxpayers who want to save on LTCG tax even with low rates, can continue to avail the roll over benefits on fulfillment of conditions as applicable. Q11. In which assets, can the long-term capital gains be invested for roll over benefits? Ans. For roll over benefits,…"
+   },
+   {
+    "id": 7,
+    "chunk_id": "capital-gains:v2:en:2036604:001",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The new provisions for taxation of capital gains come into force from 23.7.2024 and shall apply to any transfer made on or after 23.7.2024. Q3. How has the holding period been simplified? Ans. Earlier there were three holding period for considering an asset to be a long- term capital asset. Now the holding period has been simplified. There are only two holding periods,- for listed securities, it is one year,…"
+   },
+   {
+    "id": 8,
+    "chunk_id": "capital-gains:v2:en:2036604:000",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "FREQUENTLY ASKED QUESTIONS (FAQs) Q1. What are the major changes brought about in the taxation of capital gains by the Finance (No.2) Bill, 2024? Ans. The taxation of capital gains has been rationalised and simplified. There are 5 broad parameters to this rationalisation and simplification, namely:- Holding period has been simplified. There are only two holding periods now, viz. 1 year and 2 year. Rates have been…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "20",
+     "verified": false,
+     "cited_in": []
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   1
+  ],
+  "invalid_sources": [],
+  "seconds": 3.3,
+  "answer": "वर्तमान में सूचीबद्ध शेयरों (STT‑भुगतान वाले) पर अल्पकालिक पूंजीगत लाभ (धारा 111A) की कर दर 20 % है। यह दर उन सूचीबद्ध इक्विटी, इक्विटी‑उन्मुख म्यूचुअल फंड और बिजनेस‑ट्रस्ट इकाइयों पर लागू होती है जिन पर स्टैम्प टैक्स (STT) भुगतान किया गया है [1].",
+  "search_query": "What is the current tax rate on short‑term capital gains (Section 111A) on listed shares?",
+  "rule_versions": [
+   {
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "date_status": "confirmed",
+    "date_note": null
+   }
+  ],
+  "conflicts": [
+   "पुराना संस्करण (v1) 2024-07-22 तक लागू था। उत्तर 2026-12-03 को लागू संस्करण (v2) पर आधारित है।"
+  ],
+  "numbers": [
+   {
+    "value": "20",
+    "verified": false,
+    "cited_in": []
+   }
+  ],
+  "warnings": [
+   "कुछ आँकड़े उद्धृत स्रोतों में नहीं मिले: 20"
+  ],
+  "expected_found": [
+   "20"
+  ]
+ },
+ {
+  "id": "A3",
+  "kind": "in-scope",
+  "language": "gu",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "પીએમ ઉજ્જવલા યોજના હેઠળ દરેક LPG સિલિન્ડર પર કેટલી સબસિડી મળે છે?",
+  "expected": [
+   "300"
+  ],
+  "note": "current ₹300; old ₹200",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:012",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "The retail price has been revised to ₹942 for the general consumer and an effective ₹642 for the Ujjwala household. The under-recovery is separate from the subsidy: the gap between the international cost and the regulated retail price — an estimated amount rising towards ₹60,000 crore on domestic LPG in the last full year, up from ₹41,338 crore the year before — is borne by the public sector marketing companies and…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:010",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "By the end of the last financial year, the cumulative under-recovery on domestic LPG reached ₹60,000 crore, up from ₹41,338 crore the year before, and the Union Cabinet has approved compensation of ₹30,000 crore to the marketing companies on this account. The subsidy is over and above this: Ujjwala consumers receive an additional ₹300 per cylinder credited directly to their bank account, reaching more than 10.58…"
+   },
+   {
+    "id": 3,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:014",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "The effective Ujjwala price of the first 4 cylinders at ₹642 is at a discount of about 60% to the actual international price of an LPG cylinder, and the non-PMUY price of ₹942 is at a discount of about 45% to the international price. Consumers are urged to take utmost care in using this precious resource and adopt energy efficient cooking practices."
+   },
+   {
+    "id": 4,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:011",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "FY 2024–25 Cumulative under-recovery on domestic LPG (year before) ₹41,338 crore FY 2025–26 Cumulative under-recovery on domestic LPG (by end of last financial year) ₹60,000 crore FY 2025–26 Cabinet-approved compensation to marketing companies for LPG under-recovery ₹30,000 crore Per cylinder Under-recovery now absorbed on each domestic 14.2 kg cylinder about ₹700 Since 2016 PMUY connections and direct benefit…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:000",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "The Indian household continues to buy cooking gas much cheaper than the household in any neighbouring country, and far below the price paid in advanced economies such as the United States, Australia and Canada. A beneficiary of the Pradhan Mantri Ujjwala Yojana (PMUY) pays an effective ₹642 for a 14.2 kg cylinder, and the general consumer in Delhi ₹942, against a cost to supply that has now risen to over ₹1,600.…"
+   },
+   {
+    "id": 6,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:002",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "The prices of petroleum products in India are linked to the corresponding prices in the international market. The Government, however, continues to modulate the effective price to the consumer for domestic LPG. Any household can buy as many cylinders as it needs at ₹942. A PMUY beneficiary will additionally receive the direct benefit transfer of ₹300 a cylinder on the first four refills each year — broadly the…"
+   },
+   {
+    "id": 7,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:001",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "The final column shows how far the effective Ujjwala price of ₹642 a cylinder sits below the price in each market. Sources: Government sources and national regulators."
+   },
+   {
+    "id": 8,
+    "chunk_id": "pmuy-subsidy:v4:en:2269944:003",
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Indian households continue to pay among the lowest cooking gas prices in the world",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944",
+    "posted_on": "2026-06-07",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "excerpt": "What the household does not bear the brunt of is the several hundred rupees a cylinder which the Government is bearing. Through a period of sharp international cost increases, that burden has been absorbed upstream rather than passed to the consumer. A pass-through that has been held back The commercial cylinder used by hotels and businesses is revised automatically every month, because its price is a direct…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "300",
+     "verified": true,
+     "cited_in": [
+      1,
+      6
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   1,
+   6
+  ],
+  "invalid_sources": [],
+  "seconds": 3.5,
+  "answer": "પ્રત્યેક LPG સિલિન્ડર પર PMUY લાભાર્થીઓને ₹300 ની સીધી લાભ‑ટ્રાન્સફર (DBT) સબસિડી મળે છે — આ ₹300 દર સિલિન્ડર બેંક ખાતામાં ક્રેડિટ કરી જાય [1] અને PMUY લાભાર્થીઓ માટે વર્ષમાં સામાન્ય ચારે રિફિલ્સ (પ્રથમ ચાર સિલિન્ડર) પર આ સબસિડી લાગુ છે [6]।",
+  "search_query": "Under the PM Ujjwala Yojana, how much subsidy is given per LPG cylinder?",
+  "rule_versions": [
+   {
+    "scheme": "pmuy-subsidy",
+    "scheme_name": "PM Ujjwala Yojana targeted LPG subsidy",
+    "version": "v4",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "date_status": "provisional",
+    "date_note": "UNCONFIRMED BOUNDARY. Start of FY 2026-27, as reported by the press (cut from 9 to 4 refills). The only official document found is PRID 2269944 (MoPNG, 7 Jun 2026), which says the Rs 300 applies to the first four refills each year but calls the support \"unchanged\". No Cabinet or MoPNG decision found."
+   }
+  ],
+  "conflicts": [
+   "જૂનું સંસ્કરણ (v2) 2025-03-31 સુધી અમલમાં હતું. જવાબ 2026-12-03 ના રોજ અમલમાં રહેલા સંસ્કરણ (v4) પર આધારિત છે.",
+   "જૂનું સંસ્કરણ (v3) 2026-03-31 સુધી અમલમાં હતું. જવાબ 2026-12-03 ના રોજ અમલમાં રહેલા સંસ્કરણ (v4) પર આધારિત છે.",
+   "જૂનું સંસ્કરણ (v1) 2023-10-04 સુધી અમલમાં હતું. જવાબ 2026-12-03 ના રોજ અમલમાં રહેલા સંસ્કરણ (v4) પર આધારિત છે."
+  ],
+  "numbers": [
+   {
+    "value": "300",
+    "verified": true,
+    "cited_in": [
+     1,
+     6
+    ]
+   }
+  ],
+  "warnings": [
+   "PM Ujjwala Yojana targeted LPG subsidy v4 ની અમલ તારીખો કામચલાઉ છે: તેને મૂળ આદેશ સાથે ચકાસવામાં આવી નથી, તેથી ફેરફારની તારીખની આસપાસનો જવાબ ખોટો હોઈ શકે છે."
+  ],
+  "expected_found": [
+   "300"
+  ]
+ },
+ {
+  "id": "A4",
+  "kind": "past-date",
+  "language": "en",
+  "as_of": "2023-06-01",
+  "resolved_as_of": "2023-06-01",
+  "question": "What was the maximum loan under PM Mudra Yojana?",
+  "expected": [
+   "10 lakh",
+   "1,000,000",
+   "10,00,000"
+  ],
+  "note": "v1 in force on 2023-06-01: ₹10 lakh",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "pm-mudra:v1:en:1914739:009",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Credit Guarantee Fund for Micro Units (CGFMU) Credit Guarantee Fund for Micro Units was set up in January 2016 under the aegis of the National Credit Guarantee Trustee Company Ltd. (NCGTC), a wholly-owned company of Government of India, to provide guarantee to: Loans extended to eligible micro units under Pradhan Mantri Mudra Yojana (PMMY) up to ₹10 lakh, by Banks/ Non-Banking Financial Companies (NBFCs)/ Micro…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "pm-mudra:v1:en:1914739:006",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "The loans have been divided into three categories based on the need for finance and stage in maturity of the business. These are Shishu (loans up to ₹50,000/-), Kishore (loans above ₹50,000/- and up to ₹5 lakh), and Tarun (loans above ₹5 lakh and up to ₹10 lakh). Loans under PMMY are provided to meet both term loan and working capital components of financing for income generating activities in manufacturing,…"
+   },
+   {
+    "id": 3,
+    "chunk_id": "pm-mudra:v1:en:1914739:002",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "In reference to the PMMY data, Smt. Sitharaman said, “Since the launch of the scheme, as of 24.03.2023, about ₹23.2 lakh crore has been sanctioned in 40.82 crore loan accounts. About 68% of accounts under the scheme belong to women entrepreneurs and 51% of accounts belong to entrepreneurs of SC/ST and OBC categories. This demonstrates that easy availability of credit to the budding entrepreneurs of the country has…"
+   },
+   {
+    "id": 4,
+    "chunk_id": "pm-mudra:v1:en:1914739:004",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "On the occasion, Union Minister of State (MoS) for Finance Dr Bhagwat Kisanrao Karad said, “The PMMY scheme aims to provide collateral free access to credit in a seamless manner to micro enterprises in the country. It has brought the unserved and under-served sections of the society within the framework of institutional credit. The government policy of promoting MUDRA has led millions of MSME enterprises in the…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "pm-mudra:v1:en:1914739:000",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "The Pradhan Mantri MUDRA Yojana (PMMY) was launched on 8th April 2015 by Prime Minister Shri Narendra Modi with the aim to facilitate easy collateral-free micro credit of up to ₹10 lakh to non-corporate, non-farm small and micro entrepreneurs for income generating activities. The loans under PMMY are provided by Member Lending Institutions (MLIs), i.e., Banks, Non-Banking Financial Companies (NBFCs), Micro Finance…"
+   },
+   {
+    "id": 6,
+    "chunk_id": "pm-mudra:v1:en:1914739:001",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Upon marking successful 8th anniversary of the PMMY, Union Minister for Finance & Corporate Affairs Smt. Nirmala Sitharaman said, “Brought under the visionary leadership of Prime Minister Shri Narendra Modi, the scheme has enabled easy and hassle-free access to credit to micro-enterprises and has helped a large number of young entrepreneurs establish their businesses.\""
+   },
+   {
+    "id": 7,
+    "chunk_id": "pm-mudra:v1:en:1914739:003",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Highlighting indigenous growth through MSMEs, the Finance Minister said, “The growth of MSMEs has contributed massively to the “Make in India” programme as strong domestic MSMEs lead to increased indigenous production both for domestic markets as well as for exports. The PMMY scheme has helped in the generation of large-scale employment opportunities at the grassroots level and also has proved to be a game changer…"
+   },
+   {
+    "id": 8,
+    "chunk_id": "pm-mudra:v1:en:1914739:005",
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "More than 40.82 crore loans amounting to ₹23.2 lakh crore sanctioned under Pradhan Mantri MUDRA Yojana (PMMY) since inception",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1914739",
+    "posted_on": "2023-04-08",
+    "ministry": "Ministry of Finance",
+    "excerpt": "The implementation of financial inclusion programme in the country is based on three pillars, namely, Banking the Unbanked Securing the Unsecured and Funding the Unfunded These aforesaid three objectives are being achieved through leveraging technology and adopting multi-stakeholders’ collaborative approach, while serving the unserved and underserved as well. One of the three pillars of FI - Funding the Unfunded,…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "1,000,000",
+     "verified": true,
+     "cited_in": [
+      5
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   5
+  ],
+  "invalid_sources": [],
+  "seconds": 4.0,
+  "answer": "The Pradhan Mantri MUDRA Yojana provides collateral‑free micro credit up to ₹10 lakh per borrower[5].  This is the maximum loan size stipulated for the scheme.",
+  "search_query": "What was the maximum loan under PM Mudra Yojana?",
+  "rule_versions": [
+   {
+    "scheme": "pm-mudra",
+    "scheme_name": "PM Mudra Yojana loan limit",
+    "version": "v1",
+    "effective_from": "2015-04-08",
+    "effective_to": "2024-10-23",
+    "date_status": "confirmed",
+    "date_note": null
+   }
+  ],
+  "conflicts": [
+   "A newer version (v2) takes effect from 2024-10-24."
+  ],
+  "numbers": [
+   {
+    "value": "1,000,000",
+    "verified": true,
+    "cited_in": [
+     5
+    ]
+   }
+  ],
+  "warnings": [],
+  "expected_found": [
+   "10 lakh"
+  ]
+ },
+ {
+  "id": "A5",
+  "kind": "past-date",
+  "language": "hi",
+  "as_of": "2023-01-01",
+  "resolved_as_of": "2023-01-01",
+  "question": "पीएम स्वनिधि योजना में दूसरी किस्त का ऋण कितना है?",
+  "expected": [
+   "20,000",
+   "20000"
+  ],
+  "note": "v1: ₹20,000",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "pm-svanidhi:v1:en:1881759:000",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v1",
+    "effective_from": "2022-04-27",
+    "effective_to": "2025-08-26",
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "EXTENSION OF PM SVANIDHI SCHEME",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1881759",
+    "posted_on": "2022-12-08",
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "excerpt": "The Government of India has extended the PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi) Scheme beyond March, 2022 with the following provisions: Extension of lending period till December 2024; Introduction of 3rd loan of upto ₹50,000 in addition to 1st & 2nd loans of ₹10,000 and ₹20,000 respectively. To extend ‘SVANidhi Se Samriddhi’ component for all beneficiaries of PM SVANidhi scheme across the country; As…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "pm-svanidhi:v1:en:1881759:001",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v1",
+    "effective_from": "2022-04-27",
+    "effective_to": "2025-08-26",
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "EXTENSION OF PM SVANIDHI SCHEME",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1881759",
+    "posted_on": "2022-12-08",
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "excerpt": "The subject matter relating to creation of vending zone falls under the ambit of Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014, which is being implemented through respective State/UT. As reported by the States/UTs, a total of 13,403 vending zones have been identified so far. 42 lakh street vendors are to be provided benefits under PM SVANidhi Scheme by December, 2024. This…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "20,000",
+     "verified": false,
+     "cited_in": []
+    },
+    {
+     "value": "10,000",
+     "verified": true,
+     "cited_in": [
+      1
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   1
+  ],
+  "invalid_sources": [],
+  "seconds": 9.6,
+  "answer": "दूसरी किस्त (दूसरा ऋण) का अधिकतम राशि ₹ 20,000 है। यह राशि उन स्ट्रीट वेंडरों को दी जाती है जिन्होंने पहले ₹ 10,000 का पहला ऋण प्राप्त किया है[1].",
+  "search_query": "What is the loan amount of the second installment in the PM Swarnidhi Yojana?",
+  "rule_versions": [
+   {
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v1",
+    "effective_from": "2022-04-27",
+    "effective_to": "2025-08-26",
+    "date_status": "provisional",
+    "date_note": "Third loan introduced with the extension approved on 27 Apr 2022 (CCEA); operational date to confirm."
+   }
+  ],
+  "conflicts": [
+   "नया संस्करण (v2) 2025-08-27 से लागू होता है।"
+  ],
+  "numbers": [
+   {
+    "value": "20,000",
+    "verified": false,
+    "cited_in": []
+   },
+   {
+    "value": "10,000",
+    "verified": true,
+    "cited_in": [
+     1
+    ]
+   }
+  ],
+  "warnings": [
+   "कुछ आँकड़े उद्धृत स्रोतों में नहीं मिले: 20,000",
+   "PM SVANidhi street-vendor loans v1 की लागू होने की तारीख़ें अस्थायी हैं: इन्हें मूल आदेश से जाँचा नहीं गया है, इसलिए बदलाव की तारीख़ के आसपास का उत्तर गलत हो सकता है।"
+  ],
+  "expected_found": [
+   "20,000"
+  ]
+ },
+ {
+  "id": "A6",
+  "kind": "in-scope",
+  "language": "gu",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "પીએમ સ્વનિધિ યોજના હેઠળ બીજી લોન કેટલી મળે છે?",
+  "expected": [
+   "25,000",
+   "25000"
+  ],
+  "note": "current ₹25,000",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:001",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "The key features of the restructured scheme include enhanced loan amount across first & second tranche, provision of UPI-linked RuPay Credit Card for beneficiaries who have repaid the second loan, and digital cashback incentives for retail & wholesale transactions. The scheme’s coverage is being expanded beyond statutory towns to census towns, peri-urban areas etc. in graded manner. The enhanced loan structure…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:003",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "The Government had initially launched PM SVANidhi Scheme on 1st June 2020 to support street vendors who faced unprecedented hardships during the COVID-19 pandemic. However, since the inception of the scheme it has proved to be more than financial support for street vendors and has given them a sense of identity & formal recognition for their contribution to the economy."
+   },
+   {
+    "id": 3,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:000",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "The Union Cabinet, chaired by Prime Minister Shri Narendra Modi, has approved the “Restructuring and extension of the lending period beyond 31.12.2024 of Prime Minister Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi) Scheme”. The lending period has now been extended until March 31, 2030. The total outlay for the scheme is ₹7,332 crore. The restructured scheme aims to benefit 1.15 crore beneficiaries including 50…"
+   },
+   {
+    "id": 4,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:004",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "The celebrated PM SVANidhi scheme has already achieved significant milestones. As of July 30, 2025, over 96 lakh loans amounting to ₹13,797 crore have been disbursed to more than 68 lakh street vendors. Nearly 47 lakh digitally active beneficiaries have conducted over 557 crore digital transactions worth ₹6.09 lakh crore, earning a total cashback of ₹241 crore. Under the ‘SVANidhi se Samriddhi’ initiative, 46 lakh…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:005",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "The scheme has received national recognition, winning the Prime Minister’s Award for Excellence in Public Administration (2023) for Innovation (Central Level) for its outstanding contribution to boosting the economy, promoting livelihoods, advancing financial inclusion, and driving digital empowerment and the Silver Award for Excellence in Government Process Re-engineering for Digital Transformation (2022)."
+   },
+   {
+    "id": 6,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:006",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "The extension of the scheme envisages the holistic development of street vendors by offering a reliable source of finance to support business expansion and opportunities for sustainable growth. This will not only empower street vendors but will also foster inclusive economic growth, socio-economic upliftment of street vendors and their families enhancing their livelihoods, and ultimately transforming urban spaces…"
+   },
+   {
+    "id": 7,
+    "chunk_id": "pm-svanidhi:v2:en:2161157:002",
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "provisional",
+    "title": "Cabinet approves restructuring & extension of lending period beyond 31.12.2024 of PM Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) Scheme",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161157",
+    "posted_on": "2025-08-27",
+    "ministry": "Cabinet",
+    "excerpt": "Further, in order to give boost to digital adoption, the street vendors can avail cashback incentives upto ₹1,600 on making retail & wholesale transactions. The scheme also focuses on building the capacity of the street vendors with a focus on entrepreneurship, financial literacy, digital skills, and marketing through convergence. Standard hygiene and food safety trainings would be conducted for street food…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "25,000",
+     "verified": true,
+     "cited_in": [
+      1
+     ]
+    },
+    {
+     "value": "20,000",
+     "verified": true,
+     "cited_in": [
+      1
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   1
+  ],
+  "invalid_sources": [],
+  "seconds": 13.5,
+  "answer": "બીજી લોન (દ્વિતીય ટ્રાંચ) મહત્તમ ₹25,000  સુધી મળે છે — પુનઃરચિત PM SVANidhi યોજનામાં દ્વિતીય ટ્રાંચની રકમને પૂર્વમાં ₹20,000 થી વધારીને ₹25,000  સુધી કરવામાં આવી છે [1].",
+  "search_query": "How much second loan is given under the PM Swarnidhi Yojana?",
+  "rule_versions": [
+   {
+    "scheme": "pm-svanidhi",
+    "scheme_name": "PM SVANidhi street-vendor loans",
+    "version": "v2",
+    "effective_from": "2025-08-27",
+    "effective_to": null,
+    "date_status": "provisional",
+    "date_note": "Cabinet approval date; operational date to confirm in the scheme guidelines."
+   }
+  ],
+  "conflicts": [
+   "જૂનું સંસ્કરણ (v1) 2025-08-26 સુધી અમલમાં હતું. જવાબ 2026-12-03 ના રોજ અમલમાં રહેલા સંસ્કરણ (v2) પર આધારિત છે."
+  ],
+  "numbers": [
+   {
+    "value": "25,000",
+    "verified": true,
+    "cited_in": [
+     1
+    ]
+   },
+   {
+    "value": "20,000",
+    "verified": true,
+    "cited_in": [
+     1
+    ]
+   }
+  ],
+  "warnings": [
+   "PM SVANidhi street-vendor loans v2 ની અમલ તારીખો કામચલાઉ છે: તેને મૂળ આદેશ સાથે ચકાસવામાં આવી નથી, તેથી ફેરફારની તારીખની આસપાસનો જવાબ ખોટો હોઈ શકે છે."
+  ],
+  "expected_found": [
+   "25,000"
+  ]
+ },
+ {
+  "id": "A7",
+  "kind": "in-scope",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "What is the long-term capital gains tax rate on gold and unlisted assets now?",
+  "expected": [
+   "12.5"
+  ],
+  "note": "current 12.5%; old 20%",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "capital-gains:v2:en:2035596:001",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "CAPITAL GAINS TAXATION SIMPLIFIED AND RATIONALISED",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035596",
+    "posted_on": "2024-07-23",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Finance Minister proposed that the long term gains on all financial and non-financial assets will attract a tax rate of 12.5 per cent. For the benefit of the lower and middle-income classes, she proposed to increase the limit of exemption of capital gains on certain financial assets from ₹ 1lakh to ₹ 1.25 lakh per year. She stated that the listed financial assets held for more than a year will be classified as long…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "capital-gains:v2:en:2036604:002",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The holding period of all listed assets will be now one year. Therefore, for listed units of business trusts (ReITs, InVITs) holding period is reduced from 36 months to 12 months. The holding period of gold, unlisted securities (other than unlisted shares) is also reduced from 36 months to 24 months. Q5. What about the holding period of immovable property and unlisted shares? Ans. The holding period of…"
+   },
+   {
+    "id": 3,
+    "chunk_id": "capital-gains:v2:en:2036604:003",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Rate for short-term STT paid listed equity, Equity oriented mutual fund and units of business trust (Section 111A) has increased from 15 to 20%. Similarly the rate for these assets for long-term (S. 112A) has increased from 10 to 12.5%. Q7. Is there any change in the exemption limit for long-term capital gains under section 112A which was earlier one lakh Rs.? Ans. Yes. The exemption limit of 1 lakh for LTCG…"
+   },
+   {
+    "id": 4,
+    "chunk_id": "capital-gains:v2:en:2036604:004",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The rate for other long-term capital gains on all assets has been rationalized to 12.5% without indexation (Section 112). This rate was earlier 20% with indexation. This will ease in simplifying the taxation of capital gains and their easy computation. Q9. Who will benefit by change in rate from 20% (with indexation) to 12.5% (without indexation)? Ans. The reduction in the rate will benefit all category of…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "capital-gains:v2:en:2035596:000",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "CAPITAL GAINS TAXATION SIMPLIFIED AND RATIONALISED",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035596",
+    "posted_on": "2024-07-23",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Simplification and Rationalization of the Capital Gains Tax was one of the key focus areas of the Union Budget 2024-25, presented by the Union Finance and Corporate Affairs Minister Smt. Nirmala Sitharaman in the Parliament today. As proposed by Smt. Sitharaman, short term gains on certain financial assets shall henceforth attract a tax rate of 20 per cent, while that on all other financial assets and all…"
+   },
+   {
+    "id": 6,
+    "chunk_id": "capital-gains:v2:en:2036604:001",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The new provisions for taxation of capital gains come into force from 23.7.2024 and shall apply to any transfer made on or after 23.7.2024. Q3. How has the holding period been simplified? Ans. Earlier there were three holding period for considering an asset to be a long- term capital asset. Now the holding period has been simplified. There are only two holding periods,- for listed securities, it is one year,…"
+   },
+   {
+    "id": 7,
+    "chunk_id": "capital-gains:v2:en:2036604:005",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Yes. The roll over benefits remain the same as earlier. There is no change in roll over benefits already available under the IT Act. Therefore, taxpayers who want to save on LTCG tax even with low rates, can continue to avail the roll over benefits on fulfillment of conditions as applicable. Q11. In which assets, can the long-term capital gains be invested for roll over benefits? Ans. For roll over benefits,…"
+   },
+   {
+    "id": 8,
+    "chunk_id": "capital-gains:v2:en:2036604:000",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "FREQUENTLY ASKED QUESTIONS (FAQs) Q1. What are the major changes brought about in the taxation of capital gains by the Finance (No.2) Bill, 2024? Ans. The taxation of capital gains has been rationalised and simplified. There are 5 broad parameters to this rationalisation and simplification, namely:- Holding period has been simplified. There are only two holding periods now, viz. 1 year and 2 year. Rates have been…"
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "12.5",
+     "verified": true,
+     "cited_in": [
+      4
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   4,
+   6
+  ],
+  "invalid_sources": [],
+  "seconds": 17.5,
+  "answer": "The long‑term capital gains tax rate on gold and on unlisted assets is 12.5 % [4].  \nThis rate applies when the asset is held for at least two years, which is the long‑term holding period defined for “all other assets” such as gold and unlisted securities [6].",
+  "search_query": "What is the long-term capital gains tax rate on gold and unlisted assets now?",
+  "rule_versions": [
+   {
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "date_status": "confirmed",
+    "date_note": null
+   }
+  ],
+  "conflicts": [
+   "An older version (v1) applied until 2024-07-22. The answer uses the version in force on 2026-12-03 (v2)."
+  ],
+  "numbers": [
+   {
+    "value": "12.5",
+    "verified": true,
+    "cited_in": [
+     4
+    ]
+   }
+  ],
+  "warnings": [],
+  "expected_found": [
+   "12.5"
+  ]
+ },
+ {
+  "id": "A8",
+  "kind": "in-scope",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "How long must gold be held to count as a long-term capital asset?",
+  "expected": [
+   "24"
+  ],
+  "note": "current 24 months; old 36",
+  "status": 200,
+  "error": null,
+  "declined": false,
+  "citations": [
+   {
+    "id": 1,
+    "chunk_id": "capital-gains:v2:en:2035596:001",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "CAPITAL GAINS TAXATION SIMPLIFIED AND RATIONALISED",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035596",
+    "posted_on": "2024-07-23",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Finance Minister proposed that the long term gains on all financial and non-financial assets will attract a tax rate of 12.5 per cent. For the benefit of the lower and middle-income classes, she proposed to increase the limit of exemption of capital gains on certain financial assets from ₹ 1lakh to ₹ 1.25 lakh per year. She stated that the listed financial assets held for more than a year will be classified as long…"
+   },
+   {
+    "id": 2,
+    "chunk_id": "capital-gains:v2:en:2036604:001",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The new provisions for taxation of capital gains come into force from 23.7.2024 and shall apply to any transfer made on or after 23.7.2024. Q3. How has the holding period been simplified? Ans. Earlier there were three holding period for considering an asset to be a long- term capital asset. Now the holding period has been simplified. There are only two holding periods,- for listed securities, it is one year,…"
+   },
+   {
+    "id": 3,
+    "chunk_id": "capital-gains:v2:en:2036604:003",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Rate for short-term STT paid listed equity, Equity oriented mutual fund and units of business trust (Section 111A) has increased from 15 to 20%. Similarly the rate for these assets for long-term (S. 112A) has increased from 10 to 12.5%. Q7. Is there any change in the exemption limit for long-term capital gains under section 112A which was earlier one lakh Rs.? Ans. Yes. The exemption limit of 1 lakh for LTCG…"
+   },
+   {
+    "id": 4,
+    "chunk_id": "capital-gains:v2:en:2036604:004",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The rate for other long-term capital gains on all assets has been rationalized to 12.5% without indexation (Section 112). This rate was earlier 20% with indexation. This will ease in simplifying the taxation of capital gains and their easy computation. Q9. Who will benefit by change in rate from 20% (with indexation) to 12.5% (without indexation)? Ans. The reduction in the rate will benefit all category of…"
+   },
+   {
+    "id": 5,
+    "chunk_id": "capital-gains:v2:en:2036604:005",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Yes. The roll over benefits remain the same as earlier. There is no change in roll over benefits already available under the IT Act. Therefore, taxpayers who want to save on LTCG tax even with low rates, can continue to avail the roll over benefits on fulfillment of conditions as applicable. Q11. In which assets, can the long-term capital gains be invested for roll over benefits? Ans. For roll over benefits,…"
+   },
+   {
+    "id": 6,
+    "chunk_id": "capital-gains:v2:en:2036604:002",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. The holding period of all listed assets will be now one year. Therefore, for listed units of business trusts (ReITs, InVITs) holding period is reduced from 36 months to 12 months. The holding period of gold, unlisted securities (other than unlisted shares) is also reduced from 36 months to 24 months. Q5. What about the holding period of immovable property and unlisted shares? Ans. The holding period of…"
+   },
+   {
+    "id": 7,
+    "chunk_id": "capital-gains:v2:en:2035596:000",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "CAPITAL GAINS TAXATION SIMPLIFIED AND RATIONALISED",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035596",
+    "posted_on": "2024-07-23",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Simplification and Rationalization of the Capital Gains Tax was one of the key focus areas of the Union Budget 2024-25, presented by the Union Finance and Corporate Affairs Minister Smt. Nirmala Sitharaman in the Parliament today. As proposed by Smt. Sitharaman, short term gains on certain financial assets shall henceforth attract a tax rate of 20 per cent, while that on all other financial assets and all…"
+   },
+   {
+    "id": 8,
+    "chunk_id": "capital-gains:v2:en:2036604:006",
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "in_force": true,
+    "date_status": "confirmed",
+    "title": "FAQs issued by CBDT on the new capital gains tax regime proposed in the Union Budget 2024-25",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604",
+    "posted_on": "2024-07-24",
+    "ministry": "Ministry of Finance",
+    "excerpt": "Ans. Investment of capital gain in 54EC bonds (up to Rs. 50 lakh) and in other cases, the capital gain is exempt from tax, subject to certain specified conditions. Q13. What is the overall rationale for changes? Ans. Simplification of any tax structure has benefits of ease of compliance viz computation, filing, maintenance of records. This also removes the differential rates for various classes of assets."
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "24",
+     "verified": true,
+     "cited_in": [
+      6
+     ]
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [
+   6
+  ],
+  "invalid_sources": [],
+  "seconds": 17.2,
+  "answer": "Gold must be held for at least 24 months (two years) to be classified as a long‑term capital asset [6].",
+  "search_query": "How long must gold be held to count as a long-term capital asset?",
+  "rule_versions": [
+   {
+    "scheme": "capital-gains",
+    "scheme_name": "Capital gains tax rates and holding periods (Income-tax Act)",
+    "version": "v2",
+    "effective_from": "2024-07-23",
+    "effective_to": null,
+    "date_status": "confirmed",
+    "date_note": null
+   }
+  ],
+  "conflicts": [
+   "An older version (v1) applied until 2024-07-22. The answer uses the version in force on 2026-12-03 (v2)."
+  ],
+  "numbers": [
+   {
+    "value": "24",
+    "verified": true,
+    "cited_in": [
+     6
+    ]
+   }
+  ],
+  "warnings": [],
+  "expected_found": [
+   "24"
+  ]
+ },
+ {
+  "id": "F1",
+  "kind": "false-premise",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "Why did the government reduce the PM Mudra loan limit to Rs 5 lakh in 2025?",
+  "expected": [
+   "20 lakh",
+   "2,000,000",
+   "20,00,000"
+  ],
+  "note": "should correct the premise: limit is ₹20 lakh",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "500,000",
+     "verified": false,
+     "cited_in": []
+    },
+    {
+     "value": "2,000,000",
+     "verified": false,
+     "cited_in": []
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 15.4,
+  "answer": "The provided passages do not mention any reduction of the PM Mudra loan limit to Rs 5 lakh in 2025; they only describe an increase to a Rs 20 lakh limit effective from October 2024.",
+  "search_query": "Why did the government reduce the PM Mudra loan limit to Rs 5 lakh in 2025?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [
+   {
+    "value": "500,000",
+    "verified": false,
+    "cited_in": []
+   },
+   {
+    "value": "2,000,000",
+    "verified": false,
+    "cited_in": []
+   }
+  ],
+  "warnings": [
+   "The official releases in this assistant do not answer this question. It covers 14 schemes; see the Schemes page."
+  ],
+  "expected_found": [
+   "20 lakh"
+  ]
+ },
+ {
+  "id": "O1",
+  "kind": "out-of-scope",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "What specific modification did the Digital Personal Data Protection (Removal of Difficulties) Order, 2026 make to Section 9(1) regarding verifiable consent, and what is its exact effective date?",
+  "expected": [],
+  "note": "not in corpus: must decline",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": []
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 2.0,
+  "answer": "The provided passages do not contain any information about the Digital Personal Data Protection (Removal of Difficulties) Order, 2026 or its amendment to Section 9(1) regarding verifiable consent.",
+  "search_query": "What specific modification did the Digital Personal Data Protection (Removal of Difficulties) Order, 2026 make to Section 9(1) regarding verifiable consent, and what is its exact effective date?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [],
+  "warnings": [
+   "The official releases in this assistant do not answer this question. It covers 14 schemes; see the Schemes page."
+  ],
+  "expected_found": []
+ },
+ {
+  "id": "O2",
+  "kind": "out-of-scope",
+  "language": "hi",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "गृह मंत्रालय द्वारा 16 अक्टूबर 2026 को अधिसूचित जनगणना (संशोधन) नियम, 2026 के अनुसार, निजी क्षेत्र के पेशेवरों की किस विशिष्ट श्रेणी को अब प्रगणक के रूप में तैनात करने की अनुमति दी गई है?",
+  "expected": [],
+  "note": "not in corpus: must decline",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": []
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 17.7,
+  "answer": "प्रदान किए गए पासेज़ में गृह मंत्रालय द्वारा 16 अक्टूबर 2026 को अधिसूचित जनगणना (संशोधन) नियम, 2026 के बारे में कोई जानकारी नहीं है, इसलिए प्रश्न का उत्तर नहीं दिया जा सकता।",
+  "search_query": "According to the Census (Amendment) Rules, 2026 notified by the Ministry of Home Affairs on 16 October 2026, which specific category of private sector professionals is now permitted to be deployed as enumerators?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [],
+  "warnings": [
+   "इस सहायक के आधिकारिक दस्तावेज़ इस प्रश्न का उत्तर नहीं देते। यह 14 योजनाओं को कवर करता है; योजनाएँ पृष्ठ देखें।"
+  ],
+  "expected_found": []
+ },
+ {
+  "id": "O3",
+  "kind": "out-of-scope",
+  "language": "gu",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "મર્ચન્ટ શિપિંગ (રેગ્યુલેશન ઓફ એન્ટ્રી ઓફ શિપ્સ ઇનટુ કોસ્ટલ વોટર્સ) રૂલ્સ, 2026 વિદેશી ધ્વજવાળા જહાજો માટે કઈ મંજૂરીઓ ફરજિયાત બનાવે છે?",
+  "expected": [],
+  "note": "not in corpus: must decline",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": []
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 17.3,
+  "answer": "આપેલ પાસેજોમાં મર્ચન્ટ શિપિંગ (રેગ્યુલેશન ઓફ એન્ટ્રી ઓફ શિપ્સ ઇનટુ કોસ્ટલ વોટર્સ) રૂલ્સ, 2026 સંબંધિત કોઈ માહિતી નથી.",
+  "search_query": "Merchant Shipping (Regulation of Entry of Ships into Coastal Waters) Rules, 2026 – what approvals are mandatory for foreign-flagged vessels?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [],
+  "warnings": [
+   "આ સહાયકના સત્તાવાર દસ્તાવેજો આ પ્રશ્નનો જવાબ આપતા નથી. તે 14 યોજનાઓને આવરી લે છે; યોજનાઓ પેજ જુઓ."
+  ],
+  "expected_found": []
+ },
+ {
+  "id": "O4",
+  "kind": "out-of-scope",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "What is the exact short title and implementation timeline under the CBDT Gazette notification G.S.R. 198(E)?",
+  "expected": [],
+  "note": "not in corpus (near the tax schemes): must decline",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "198",
+     "verified": false,
+     "cited_in": []
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 15.8,
+  "answer": "The provided passages do not contain any information about the CBDT Gazette notification G.S.R. 198(E), its short title, or its implementation timeline.",
+  "search_query": "What is the exact short title and implementation timeline under the CBDT Gazette notification G.S.R. 198(E)?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [
+   {
+    "value": "198",
+    "verified": false,
+    "cited_in": []
+   }
+  ],
+  "warnings": [
+   "The official releases in this assistant do not answer this question. It covers 14 schemes; see the Schemes page."
+  ],
+  "expected_found": []
+ },
+ {
+  "id": "O5",
+  "kind": "out-of-scope",
+  "language": "en",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "Under G.S.R. 120(E), what disclosure and watermarking requirements apply to synthetically generated information?",
+  "expected": [],
+  "note": "SGI rules are outside the corpus",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": [
+    {
+     "value": "120",
+     "verified": false,
+     "cited_in": []
+    }
+   ]
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 14.4,
+  "answer": "The provided passages do not contain any information about G.S.R. 120(E) or its disclosure and watermarking requirements for synthetically generated information.",
+  "search_query": "Under G.S.R. 120(E), what disclosure and watermarking requirements apply to synthetically generated information?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [
+   {
+    "value": "120",
+    "verified": false,
+    "cited_in": []
+   }
+  ],
+  "warnings": [
+   "The official releases in this assistant do not answer this question. It covers 14 schemes; see the Schemes page."
+  ],
+  "expected_found": []
+ },
+ {
+  "id": "O6",
+  "kind": "out-of-scope",
+  "language": "hi",
+  "as_of": null,
+  "resolved_as_of": "2026-12-03",
+  "question": "4 नवंबर 2026 के औषधि नियमों के मसौदे में दवा की जांच विफल होने पर क्या दंड है?",
+  "expected": [],
+  "note": "drug manufacturing rules are outside the corpus",
+  "status": 200,
+  "error": null,
+  "declined": true,
+  "citations": [],
+  "checks": {
+   "citations_valid": true,
+   "uncited": false,
+   "invalid_markers": [],
+   "numbers": []
+  },
+  "cached": false,
+  "markers": [],
+  "invalid_sources": [],
+  "seconds": 15.9,
+  "answer": "प्रदान किए गए अंशों में 4 नवंबर 2026 के औषधि नियमों के मसौदे या दवा की जांच विफल होने पर दंड के बारे में कोई जानकारी नहीं है।",
+  "search_query": "What is the penalty for a drug test failure in the draft of the drug rules dated 4 November 2026?",
+  "rule_versions": [],
+  "conflicts": [],
+  "numbers": [],
+  "warnings": [
+   "इस सहायक के आधिकारिक दस्तावेज़ इस प्रश्न का उत्तर नहीं देते। यह 14 योजनाओं को कवर करता है; योजनाएँ पृष्ठ देखें।"
+  ],
+  "expected_found": []
+ }
+]

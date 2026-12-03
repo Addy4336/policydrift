@@ -230,3 +230,23 @@ def test_uncited_premise_correction_is_not_a_decline() -> None:
     )
     out = svc.ask("Why was the SVANidhi first loan cut to Rs 5,000?", "en", date(2026, 11, 1))
     assert not out["declined"] and out["citations"] and out["checks"]["uncited"]
+
+
+def test_rate_limited_main_model_falls_back() -> None:
+    from policydrift.llm import LLMError
+
+    svc, client = _service()
+    seen: list[str] = []
+
+    def complete(request: LLMRequest) -> LLMResponse:
+        seen.append(request.model)
+        if len(seen) == 1:
+            raise LLMError("groq failed after 5 attempts: HTTP 429")
+        return LLMResponse(
+            text="The first loan is Rs 15,000 [1].", provider="groq", model=request.model
+        )
+
+    client.complete = complete  # type: ignore[method-assign]
+    out = svc.ask("First SVANidhi loan?", "en", date(2026, 11, 1))
+    assert seen == ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    assert out["model"] == "openai/gpt-oss-20b" and out["checks"]["numbers"][0]["verified"]

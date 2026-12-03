@@ -31,7 +31,7 @@ from policydrift.demo.routing import pick_scheme
 from policydrift.experiments.prompts import LANGUAGE_NAMES, format_passages
 from policydrift.ingest.build import Chunk
 from policydrift.ingest.registry import Registry, load_registry
-from policydrift.llm import LLMClient, LLMRequest, ResponseCache
+from policydrift.llm import LLMClient, LLMError, LLMRequest, LLMResponse, ResponseCache
 from policydrift.llm.client import KEY_VARS, load_models
 from policydrift.retrieval.embed import (
     DEFAULT_MODEL,
@@ -134,6 +134,8 @@ MESSAGES: dict[str, dict[str, str]] = {
 @dataclass(frozen=True)
 class DemoSettings:
     model_key: str = "groq-gpt-oss"  # key in configs/models.yaml
+    # Used when the main model is rate-limited (free tiers limit tokens per minute per model).
+    fallback_model_key: str | None = "groq-gpt-oss-20b"
     # Passages shown to the model. Retrieval is limited to one scheme, so 8 passages stay on
     # topic; with 4, the passage stating the current SVANidhi loan amounts is often missed (the
     # retrieval failure the dev split exposed).
@@ -175,6 +177,22 @@ class DemoService:
         spec = models[self.settings.model_key]
         self.provider: Literal["gemini", "groq"] = spec["provider"]
         self.model_id: str = spec["model"]
+        fb = models.get(self.settings.fallback_model_key or "")
+        self.fallback: tuple[Literal["gemini", "groq"], str] | None = (
+            (fb["provider"], fb["model"]) if fb else None
+        )
+
+    def complete(self, request: LLMRequest) -> LLMResponse:
+        """The main model, or the fallback model if the main one fails (usually a rate limit)."""
+        try:
+            return self.client.complete(request)
+        except LLMError:
+            if self.fallback is None:
+                raise
+            provider, model = self.fallback
+            return self.client.complete(
+                request.model_copy(update={"provider": provider, "model": model})
+            )
 
     # -- lazy resources ---------------------------------------------------------------------
     @property
@@ -264,7 +282,7 @@ class DemoService:
             max_tokens=1024,
             purpose="demo-translate",
         )
-        text = self.client.complete(request).text.strip().strip('"').splitlines()
+        text = self.complete(request).text.strip().strip('"').splitlines()
         return text[0].strip() if text and text[0].strip() else question
 
     def retrieve(
@@ -300,6 +318,7 @@ class DemoService:
         shown, others = self.retrieve(query, day, question)
         warnings: list[str] = []
         m = MESSAGES[language]
+        model_used = self.model_id
         if not shown:
             answer, cached = m["no_passage"], False
             warnings.append(m["no_passage"])
@@ -317,7 +336,8 @@ class DemoService:
                 max_tokens=self.settings.max_tokens,
                 purpose="demo",
             )
-            response = self.client.complete(request)
+            response = self.complete(request)
+            model_used = response.model
             answer = normalise_markers(response.text.strip()).replace("**", "")
             cached = response.cached
         latency_ms = round((time.monotonic() - started) * 1000)
@@ -384,7 +404,7 @@ class DemoService:
             "language": language,
             "as_of": day.isoformat(),
             "search_query": query,
-            "model": self.model_id,
+            "model": model_used,
             "cached": cached,
             "latency_ms": latency_ms,
             "citations": citations,
