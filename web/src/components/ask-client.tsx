@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { ApiError, ask, getExamples } from "@/lib/api";
 import { formatDate, todayISO } from "@/lib/format";
-import { LANGUAGE_NAMES } from "@/lib/i18n";
+import { LANGUAGE_NAMES, STRINGS } from "@/lib/i18n";
 import { LANGUAGES, type AskResponse, type Examples, type Language } from "@/lib/types";
 import {
   AnswerText,
@@ -22,12 +23,17 @@ interface Asked {
   language: Language;
 }
 
-export function AskClient() {
-  const { language, setLanguage, t } = useLanguage();
+type ComparisonContext = { language: Language; date: string; context: string };
+
+export function AskClient({ comparison }: { comparison?: ComparisonContext }) {
+  const preference = useLanguage();
+  const language = comparison?.language ?? preference.language;
+  const { setLanguage } = preference;
+  const t = STRINGS[language];
   const ids = { q: useId(), date: useId(), dateHelp: useId(), lang: useId() };
 
   const [today, setToday] = useState("");
-  const [asOf, setAsOf] = useState("");
+  const [asOf, setAsOf] = useState(comparison?.date ?? "");
   const [question, setQuestion] = useState("");
   const [examples, setExamples] = useState<Examples | null>(null);
   const [loading, setLoading] = useState(false);
@@ -50,6 +56,7 @@ export function AskClient() {
   }, []);
 
   useEffect(() => {
+    if (comparison) return;
     let cancelled = false;
     getExamples()
       .then((ex) => {
@@ -61,7 +68,7 @@ export function AskClient() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [comparison]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -83,7 +90,7 @@ export function AskClient() {
       setAsked({ question: trimmed, language });
       try {
         const res = await ask(
-          { question: trimmed, language, ...(asOf ? { as_of: asOf } : {}) },
+          { question: comparison ? comparison.context + " — " + trimmed : trimmed, language, ...(asOf ? { as_of: asOf } : {}) },
           ctrl.signal,
         );
         if (ctrl.signal.aborted) return;
@@ -99,7 +106,7 @@ export function AskClient() {
         if (abortRef.current === ctrl) setLoading(false);
       }
     },
-    [asOf, language, t.emptyQuestion],
+    [asOf, language, comparison, t.emptyQuestion],
   );
 
   const showCitation = useCallback((id: number) => {
@@ -118,11 +125,14 @@ export function AskClient() {
   const isPast = asOf !== "" && today !== "" && asOf < today;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12">
-      <div className="max-w-3xl">
+    <div className={comparison ? "" : "mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12"}>
+      {!comparison && <div className="max-w-3xl">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.askTitle}</h1>
         <p className="mt-2 text-muted">{t.askIntro}</p>
-      </div>
+        <Link className="mt-4 inline-block font-semibold text-accent-strong underline" href={"/compare/pm-svanidhi?lang=" + language}>
+          {{en: "Compare PM SVANidhi loan limits", hi: "पीएम स्वनिधि ऋण सीमाओं की तुलना करें", gu: "પીએમ સ્વનિધિ લોનની મર્યાદાઓ સરખાવો"}[language]} →
+        </Link>
+      </div>}
 
       <Card as="div" className="mt-6 p-4 sm:p-6">
         <form
@@ -133,7 +143,7 @@ export function AskClient() {
           className="space-y-5"
           aria-busy={loading}
         >
-          <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+          {!comparison && <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
             <fieldset>
               <legend id={ids.lang} className="mb-1.5 text-sm font-medium">
                 {t.languageLabel}
@@ -190,7 +200,7 @@ export function AskClient() {
                 {t.asOfHelp}
               </p>
             </div>
-          </div>
+          </div>}
 
           <div>
             <label htmlFor={ids.q} className="mb-1.5 block text-sm font-medium">
@@ -212,7 +222,7 @@ export function AskClient() {
                 }
               }}
               rows={3}
-              maxLength={1000}
+              maxLength={comparison ? 497 - comparison.context.length : 500}
               placeholder={t.questionPlaceholder}
               aria-invalid={validation ? true : undefined}
               aria-describedby={validation ? `${ids.q}-err` : undefined}
