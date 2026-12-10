@@ -24,6 +24,7 @@ from typing import Any, Literal
 
 from policydrift.agents.mitigations import system_for
 from policydrift.citations import normalise_markers, validate
+from policydrift.citations.qualifiers import qualifier_issues, review_reference
 from policydrift.citations.validate import strip_markers
 from policydrift.db import read_env_file
 from policydrift.demo.lexical import LexicalRetriever
@@ -91,6 +92,19 @@ NO_ANSWER_HINTS = (
 # Interface messages in the question's language (Hindi and Gujarati need a native review).
 MESSAGES: dict[str, dict[str, str]] = {
     "en": {
+        "gold_boundary": (
+            "Check the holding-period boundary. The reviewed gold passage gives a "
+            "duration. Verify whether exactly 24 months qualifies before relying on "
+            "this wording."
+        ),
+        "tarun_eligibility": (
+            "Check eligibility for Tarun Plus. The official release specifies borrowers "
+            "who successfully repaid a previous Tarun loan."
+        ),
+        "tarun_evidence": (
+            "The citation for the repayment condition needs verification against the "
+            "Tarun Plus release."
+        ),
         "no_passage": "No official passage in force on this date matched the question.",
         "not_covered": "The official releases in this assistant do not answer this question. It "
         "covers {n} schemes; see the Schemes page.",
@@ -104,6 +118,15 @@ MESSAGES: dict[str, dict[str, str]] = {
         "newer": "A newer version ({v}) takes effect from {start}.",
     },
     "hi": {
+        "gold_boundary": (
+            "धारण अवधि की सीमा जाँचें। सोने के बारे में अंश में अवधि दी गई है। ठीक 24 "
+            "महीने होने पर कौन सा नियम लागू होगा, इसकी पुष्टि करें।"
+        ),
+        "tarun_eligibility": (
+            "तरुण प्लस की पात्रता जाँचें। आधिकारिक विज्ञप्ति के अनुसार उधारकर्ता ने "
+            "पहले का तरुण ऋण सफलतापूर्वक चुकाया हो।"
+        ),
+        "tarun_evidence": ("ऋण चुकाने की शर्त के लिए दिए गए संदर्भ की पुष्टि तरुण प्लस की विज्ञप्ति से करें।"),
         "no_passage": "इस तारीख़ को लागू कोई आधिकारिक अंश इस प्रश्न से मेल नहीं खाया।",
         "not_covered": "इस सहायक के आधिकारिक दस्तावेज़ इस प्रश्न का उत्तर नहीं देते। यह {n} "
         "योजनाओं को कवर करता है; योजनाएँ पृष्ठ देखें।",
@@ -116,6 +139,15 @@ MESSAGES: dict[str, dict[str, str]] = {
         "newer": "नया संस्करण ({v}) {start} से लागू होता है।",
     },
     "gu": {
+        "gold_boundary": (
+            "ધારણ અવધિની મર્યાદા તપાસો. સોના વિશેના અંશમાં અવધિ આપેલી છે. બરાબર 24 "
+            "મહિના થાય ત્યારે કયો નિયમ લાગુ પડે છે તેની પુષ્ટિ કરો."
+        ),
+        "tarun_eligibility": (
+            "તરુણ પ્લસની પાત્રતા તપાસો. સત્તાવાર જાહેરાત મુજબ લેનારે અગાઉની તરુણ લોન "
+            "સફળતાપૂર્વક ચૂકવી હોવી જોઈએ."
+        ),
+        "tarun_evidence": "લોનની ચુકવણીની શરત માટે આપેલો સંદર્ભ તરુણ પ્લસની જાહેરાત સાથે ચકાસો.",
         "no_passage": "આ તારીખે અમલમાં રહેલો કોઈ સત્તાવાર અંશ આ પ્રશ્ન સાથે મેળ ખાતો નથી.",
         "not_covered": "આ સહાયકના સત્તાવાર દસ્તાવેજો આ પ્રશ્નનો જવાબ આપતા નથી. તે {n} "
         "યોજનાઓને આવરી લે છે; યોજનાઓ પેજ જુઓ.",
@@ -376,6 +408,14 @@ class DemoService:
             cited = []
             report = validate(answer, [], says_no_answer=True)
             shown, others = [], []
+        issues = (
+            qualifier_issues(
+                shown[0].scheme, shown[0].version, question, answer, [c.text for c in shown]
+            )
+            if shown
+            else []
+        )
+        warnings.extend(m[issue] for issue in issues)
         citations = [self._citation(i, shown[i - 1], day) for i in range(1, len(shown) + 1)]
         used = [shown[i - 1] for i in cited]
         rule_versions: list[dict[str, Any]] = []
@@ -414,6 +454,8 @@ class DemoService:
                 "citations_valid": report.citations_valid,
                 "uncited": report.uncited,
                 "invalid_markers": report.invalid_markers,
+                "qualifier_issues": issues,
+                "qualifier_references": [review_reference(issue, day) for issue in issues],
                 "numbers": [
                     {"value": n.value, "verified": n.verified, "cited_in": n.cited_in}
                     for n in report.numbers

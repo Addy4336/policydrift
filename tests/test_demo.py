@@ -250,3 +250,28 @@ def test_rate_limited_main_model_falls_back() -> None:
     out = svc.ask("First SVANidhi loan?", "en", date(2026, 11, 1))
     assert seen == ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
     assert out["model"] == "openai/gpt-oss-20b" and out["checks"]["numbers"][0]["verified"]
+
+
+def test_duration_cannot_be_supported_by_loan_count() -> None:
+    assert not validate("2 years [1].", ["24 loans in total."]).numbers_verified
+    assert not validate("24 years [1].", ["24 months."]).numbers_verified
+
+
+def test_api_surfaces_missing_tarun_qualification(monkeypatch: Any) -> None:
+    import api.main as api
+
+    svc, client = _service()
+    passage = NEW.model_copy(update={"scheme": "pm-mudra", "text": "Tarun Plus: up to Rs 20 lakh."})
+    monkeypatch.setattr(svc, "retrieve", lambda *args: ([passage], []))
+    monkeypatch.setattr(api, "service", lambda: svc)
+    client.complete = lambda request: LLMResponse(  # type: ignore[method-assign]
+        text="Tarun Plus offers up to Rs 20 lakh [1].", provider="groq", model="m"
+    )
+    result = (
+        TestClient(api.app)
+        .post("/api/ask", json={"question": "Who can get Tarun Plus?", "language": "en"})
+        .json()
+    )
+    assert result["checks"]["qualifier_issues"] == ["tarun_eligibility"]
+    assert result["checks"]["numbers"][0]["verified"]
+    assert any("repaid" in warning for warning in result["warnings"])

@@ -72,7 +72,21 @@ _DATES = re.compile(
 )
 
 
-_DURATION = re.compile(r"\b(?:years?|months?)\b|वर्ष|साल|महीन|माह|વર્ષ|મહિન", re.IGNORECASE)
+_DURATION = re.compile(
+    r"(?<![\d.])(\d+(?:\.\d+)?)\s*[- ]?\s*"
+    r"(years?\b|months?\b|वर्ष|साल|महीन|माह|વર્ષ|મહિન)",
+    re.IGNORECASE,
+)
+
+
+def _durations(text: str) -> dict[float, set[float]]:
+    """Map each written duration to its equivalent length(s) in months."""
+    found: dict[float, set[float]] = {}
+    for quantity, unit in _DURATION.findall(normalise_digits(text)):
+        value = float(quantity)
+        years = unit.lower().startswith(("year", "वर्ष", "साल", "વર્ષ"))
+        found.setdefault(value, set()).add(value * 12 if years else value)
+    return found
 
 
 def strip_markers(answer: str) -> str:
@@ -103,20 +117,19 @@ def validate(
     text = re.sub(r"\bRs\.", "Rs", text, flags=re.I)
     claims = re.split(r"(?<=[.!?।])\s+|\n+", text)
     passage_numbers = {i: extract_numbers(passages[i - 1]) for i in valid}
+    months = {
+        i: {m for values in _durations(passages[i - 1]).values() for m in values} for i in valid
+    }
     evidence: dict[float, set[int]] = {}
     unsupported: set[float] = set()
     for claim in claims:
         local = [i for i in cited_ids(claim) if i in passage_numbers]
+        claim_durations = _durations(claim)
         for value in extract_numbers(strip_markers(claim)):
-            hits = {i for i in local if any(same_value(n, value) for n in passage_numbers[i])}
-            if not hits and _DURATION.search(claim):
-                # "24 months (2 years)": a duration restated in the other unit is the same claim.
-                hits = {
-                    i
-                    for i in local
-                    for n in passage_numbers[i]
-                    if same_value(n, value * 12) or same_value(n * 12, value)
-                }
+            if value in claim_durations:
+                hits = {i for i in local if claim_durations[value] <= months[i]}
+            else:
+                hits = {i for i in local if any(same_value(n, value) for n in passage_numbers[i])}
             evidence.setdefault(value, set()).update(hits)
             if not hits:
                 unsupported.add(value)

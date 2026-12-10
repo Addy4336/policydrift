@@ -30,3 +30,27 @@ test("mobile comparison preserves date on language change and sends a scoped fol
   await expect(page.getByText("Temporarily unavailable")).toBeVisible();
   await expect(page.getByTestId("selected-amount")).toHaveText("₹25,000");
 });
+
+test("a supported number with an unsupported boundary shows a review link", async ({ page }) => {
+  await page.route("**/api/ask", route => route.fulfill({
+    json: {
+      answer: "Gold must be held for at least 24 months.",
+      as_of: "2026-12-10", language: "en", model: "offline-fixture", cached: false,
+      search_query: "gold", latency_ms: 5, citations: [], conflicts: [], rule_versions: [],
+      checks: {
+        citations_valid: true, uncited: false, invalid_markers: [],
+        numbers: [{value: "24", verified: true, cited_in: []}],
+        qualifier_issues: ["gold_boundary"],
+        qualifier_references: [{title: "Income-tax Act, 2025 · § 2(101)(a)", url: "https://www.incometaxindia.gov.in/"}],
+      },
+      warnings: ["Review the holding-period boundary."],
+    },
+  }));
+  await page.goto("/");
+  await page.locator("textarea").fill("Is gold long-term at exactly 24 months?");
+  await page.locator("button[type=submit]").click();
+  await expect(page.getByText("Review the holding-period boundary.")).toBeVisible();
+  const checks = page.locator('[aria-labelledby="checks-heading"]');
+  await expect(checks.getByRole("link", {name: /Income-tax Act/})).toBeVisible();
+  await expect(checks.getByText("Notes", {exact: true})).toBeVisible();
+});

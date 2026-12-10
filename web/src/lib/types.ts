@@ -60,6 +60,8 @@ export interface Checks {
   citations_valid: boolean;
   uncited: boolean;
   invalid_markers: number[];
+  qualifier_references?: { title: string; url: string }[];
+  qualifier_issues?: ("gold_boundary" | "tarun_eligibility" | "tarun_evidence")[];
   numbers: NumberCheck[];
 }
 
