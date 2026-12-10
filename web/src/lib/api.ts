@@ -18,7 +18,7 @@ export const DEMO_FIXTURES = process.env.NEXT_PUBLIC_DEMO_FIXTURES === "1";
 export class ApiError extends Error {
   readonly status: number;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, readonly requestId: string | null = null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -51,7 +51,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       // keep the generic message
     }
-    throw new ApiError(detail, res.status);
+    throw new ApiError(detail, res.status, res.headers.get("X-Request-ID"));
   }
   return (await res.json()) as T;
 }

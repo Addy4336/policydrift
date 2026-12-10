@@ -86,3 +86,9 @@ src/
 ├── components/          # ask-client, answer panels, schemes timeline, results, header/footer, ui primitives
 └── lib/                 # types, api client, fixtures, i18n strings, date formatting
 ```
+
+## Shareable second-loan comparison
+
+Open `/compare/pm-svanidhi?lang=gu&date=2024-01-01` to see the earlier ceiling in Gujarati. The compare page reads a static export of the reviewed fact and source paragraphs. Its optional question form uses the same API as the Ask page. Set `NEXT_PUBLIC_API_URL` for live answers.
+
+Regenerate the export from the repository root with `uv run python scripts/build_comparison.py`. The Python test suite checks the export against the corpus. In this web directory, run `npx playwright install chromium` once and `npm run test:e2e` to exercise sharing and follow-ups without using provider quota. Set `PW_CHANNEL=msedge` to use an installed Edge browser.
