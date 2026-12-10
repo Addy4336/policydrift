@@ -372,6 +372,10 @@ export function RunMeta({ res, ctx }: { res: AskResponse; ctx: Ctx }) {
         <dd className="truncate font-mono">{res.model}</dd>
         <dt className="text-muted">{t.latency}</dt>
         <dd>{formatLatency(res.latency_ms)}</dd>
+        {res.request_id && <>
+          <dt className="text-muted">{t.requestId}</dt>
+          <dd className="break-all font-mono">{res.request_id}</dd>
+        </>}
         <dt className="text-muted">Cache</dt>
         <dd>{res.cached ? t.cached : t.live}</dd>
       </dl>

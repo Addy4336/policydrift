@@ -66,6 +66,7 @@ export interface Checks {
 }
 
 export interface AskResponse {
+  request_id?: string;
   answer: string;
   language: Language;
   as_of: string;

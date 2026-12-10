@@ -29,6 +29,7 @@ from policydrift.citations.validate import strip_markers
 from policydrift.db import read_env_file
 from policydrift.demo.lexical import LexicalRetriever
 from policydrift.demo.routing import pick_scheme
+from policydrift.demo.tracing import stage, traced_completion
 from policydrift.experiments.prompts import LANGUAGE_NAMES, format_passages
 from policydrift.ingest.build import Chunk
 from policydrift.ingest.registry import Registry, load_registry
@@ -217,13 +218,15 @@ class DemoService:
     def complete(self, request: LLMRequest) -> LLMResponse:
         """The main model, or the fallback model if the main one fails (usually a rate limit)."""
         try:
-            return self.client.complete(request)
+            return traced_completion(self.client, request, fallback=False)
         except LLMError:
             if self.fallback is None:
                 raise
             provider, model = self.fallback
-            return self.client.complete(
-                request.model_copy(update={"provider": provider, "model": model})
+            return traced_completion(
+                self.client,
+                request.model_copy(update={"provider": provider, "model": model}),
+                fallback=True,
             )
 
     # -- lazy resources ---------------------------------------------------------------------
@@ -347,7 +350,8 @@ class DemoService:
         question = question.strip()
         started = time.monotonic()
         query = self.search_query(question, language)
-        shown, others = self.retrieve(query, day, question)
+        with stage("retrieval"):
+            shown, others = self.retrieve(query, day, question)
         warnings: list[str] = []
         m = MESSAGES[language]
         model_used = self.model_id
@@ -372,7 +376,6 @@ class DemoService:
             model_used = response.model
             answer = normalise_markers(response.text.strip()).replace("**", "")
             cached = response.cached
-        latency_ms = round((time.monotonic() - started) * 1000)
 
         # The prompt asks the model to mark a decline with a fixed token, which is more reliable
         # than matching wording in three languages; the phrase list is a fallback.
@@ -380,7 +383,8 @@ class DemoService:
         says_no = answer_marked_declined or any(h in answer.lower() for h in NO_ANSWER_HINTS)
         if answer_marked_declined:
             answer = answer.lstrip()[len(NO_ANSWER_TOKEN) :].lstrip(" :").strip()
-        report = validate(answer, [c.text for c in shown], says_no_answer=says_no)
+        with stage("validation"):
+            report = validate(answer, [c.text for c in shown], says_no_answer=says_no)
         if report.invalid_markers:
             warnings.append(m["invalid_marker"])
         if report.uncited:
@@ -408,13 +412,14 @@ class DemoService:
             cited = []
             report = validate(answer, [], says_no_answer=True)
             shown, others = [], []
-        issues = (
-            qualifier_issues(
-                shown[0].scheme, shown[0].version, question, answer, [c.text for c in shown]
+        with stage("validation"):
+            issues = (
+                qualifier_issues(
+                    shown[0].scheme, shown[0].version, question, answer, [c.text for c in shown]
+                )
+                if shown
+                else []
             )
-            if shown
-            else []
-        )
         warnings.extend(m[issue] for issue in issues)
         citations = [self._citation(i, shown[i - 1], day) for i in range(1, len(shown) + 1)]
         used = [shown[i - 1] for i in cited]
@@ -446,7 +451,7 @@ class DemoService:
             "search_query": query,
             "model": model_used,
             "cached": cached,
-            "latency_ms": latency_ms,
+            "latency_ms": round((time.monotonic() - started) * 1000),
             "citations": citations,
             "rule_versions": rule_versions,
             "conflicts": self._conflicts(others, shown, day, language),

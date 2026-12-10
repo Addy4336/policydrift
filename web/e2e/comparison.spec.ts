@@ -11,7 +11,9 @@ test("mobile comparison preserves date on language change and sends a scoped fol
   await page.setViewportSize({ width: 375, height: 800 });
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/compare/pm-svanidhi?lang=en&date=2024-01-01");
-  await page.getByRole("button", { name: "हिन्दी" }).or(page.getByRole("button", { name: "हिंदी" })).click();
+  const hindi = page.getByRole("button", {name: "हिन्दी"});
+  await hindi.focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/date=2024-01-01/);
   await expect(page.getByTestId("selected-amount")).toHaveText("₹20,000");
   await page.getByRole("button", {name: /पुनर्गठित नियम/}).click();
@@ -20,14 +22,14 @@ test("mobile comparison preserves date on language change and sends a scoped fol
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.locator("summary").click();
-  await page.route("**/api/ask", route => route.fulfill({status: 503, json: {detail: "Temporarily unavailable"}}));
+  await page.route("**/api/ask", route => route.fulfill({status: 503, headers: {"X-Request-ID": "offline-trace-503", "Access-Control-Expose-Headers": "X-Request-ID"}, json: {detail: "Temporarily unavailable"}}));
   await page.locator("textarea").fill("कौन पात्र है?");
   const request = page.waitForRequest("**/api/ask");
   await page.locator("button[type=submit]").click();
   expect((await request).postDataJSON()).toMatchObject({
     as_of: "2025-08-27", language: "hi", question: "पीएम स्वनिधि के दूसरे ऋण के संदर्भ में — कौन पात्र है?"
   });
-  await expect(page.getByText("Temporarily unavailable")).toBeVisible();
+  await expect(page.getByText(/Temporarily unavailable.*offline-trace-503/)).toBeVisible();
   await expect(page.getByTestId("selected-amount")).toHaveText("₹25,000");
 });
 
@@ -35,7 +37,7 @@ test("a supported number with an unsupported boundary shows a review link", asyn
   await page.route("**/api/ask", route => route.fulfill({
     json: {
       answer: "Gold must be held for at least 24 months.",
-      as_of: "2026-12-10", language: "en", model: "offline-fixture", cached: false,
+      request_id: "offline-trace-200", as_of: "2026-12-10", language: "en", model: "offline-fixture", cached: false,
       search_query: "gold", latency_ms: 5, citations: [], conflicts: [], rule_versions: [],
       checks: {
         citations_valid: true, uncited: false, invalid_markers: [],
@@ -50,6 +52,7 @@ test("a supported number with an unsupported boundary shows a review link", asyn
   await page.locator("textarea").fill("Is gold long-term at exactly 24 months?");
   await page.locator("button[type=submit]").click();
   await expect(page.getByText("Review the holding-period boundary.")).toBeVisible();
+  await expect(page.getByText("offline-trace-200")).toBeVisible();
   const checks = page.locator('[aria-labelledby="checks-heading"]');
   await expect(checks.getByRole("link", {name: /Income-tax Act/})).toBeVisible();
   await expect(checks.getByText("Notes", {exact: true})).toBeVisible();

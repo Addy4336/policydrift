@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -275,3 +276,111 @@ def test_api_surfaces_missing_tarun_qualification(monkeypatch: Any) -> None:
     assert result["checks"]["qualifier_issues"] == ["tarun_eligibility"]
     assert result["checks"]["numbers"][0]["verified"]
     assert any("repaid" in warning for warning in result["warnings"])
+
+
+def test_trace_links_response_to_safe_timings(monkeypatch: Any, capsys: Any) -> None:
+    import api.main as api
+
+    svc, _ = _service()
+    monkeypatch.setattr(api, "service", lambda: svc)
+    client = TestClient(api.app)
+    private = "private-question-marker"
+    response = client.post("/api/ask", json={"question": private, "language": "hi"})
+    assert response.status_code == 200
+    trace_id = response.headers["x-request-id"]
+    log = capsys.readouterr().out
+    assert response.json()["request_id"] == trace_id
+    assert private not in log
+    event = json.loads(log)
+    assert event["request_id"] == trace_id
+    assert event["route"] == "/api/ask" and event["status"] == 200
+    assert set(event["stages_ms"]) == {"translation", "retrieval", "generation", "validation"}
+    assert all(value >= 0 for value in event["stages_ms"].values())
+    assert [a["cached"] for a in event["attempts"]] == [False, False]
+    assert "generation;dur=" in response.headers["server-timing"]
+
+
+def test_provider_failure_and_validation_errors_are_traceable(
+    monkeypatch: Any, capsys: Any
+) -> None:
+    import api.main as api
+    from policydrift.llm import LLMError
+
+    svc, client = _service()
+
+    def fail(request: LLMRequest) -> LLMResponse:
+        raise LLMError("private-provider-error")
+
+    monkeypatch.setattr(client, "complete", fail)
+    monkeypatch.setattr(api, "service", lambda: svc)
+    web = TestClient(api.app)
+    response = web.post("/api/ask", json={"question": "PM SVANidhi first loan?"})
+    assert response.status_code == 503
+    record = capsys.readouterr().out
+    assert "private-provider-error" not in record
+    event = json.loads(record)
+    assert event["request_id"] == response.headers["x-request-id"]
+    assert [a["fallback"] for a in event["attempts"]] == [False, True]
+    assert all(a["outcome"] == "error" for a in event["attempts"])
+    invalid = web.post("/api/ask", json={"question": ""})
+    assert invalid.status_code == 422
+    assert invalid.headers["x-request-id"] != event["request_id"]
+
+
+def test_concurrent_requests_keep_request_local_traces(monkeypatch: Any, capsys: Any) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    import api.main as api
+
+    svc, _ = _service()
+    monkeypatch.setattr(api, "service", lambda: svc)
+
+    def send(lang: str) -> tuple[str, str]:
+        r = TestClient(api.app).post(
+            "/api/ask", json={"question": "PM SVANidhi?", "language": lang}
+        )
+        assert r.status_code == 200
+        return r.headers["x-request-id"], lang
+
+    with ThreadPoolExecutor(3) as pool:
+        sent = dict(pool.map(send, ["en", "hi", "gu"]))
+    assert len(sent) == 3
+    for line in capsys.readouterr().out.splitlines():
+        record = json.loads(line)
+        language = sent.pop(record["request_id"])
+        assert record["language"] == language
+        assert ("translation" in record["stages_ms"]) == (language != "en")
+    assert not sent
+
+
+def test_offline_report_includes_cache_misses_and_failures() -> None:
+    from scripts.trace_report import summarize
+
+    def event(status: int, attempts: list[dict[str, object]]) -> str:
+        return json.dumps(
+            {
+                "event": "demo.request",
+                "route": "/api/ask",
+                "status": status,
+                "attempts": attempts,
+                "elapsed_ms": 12.5,
+            }
+        )
+
+    cached = {"cached": True, "outcome": "ok", "stage": "translation", "fallback": False}
+    fresh = cached | {"cached": False, "stage": "generation"}
+    failed = fresh | {"cached": None, "outcome": "error", "fallback": True}
+    report = summarize(
+        [
+            "server ready",
+            event(200, [cached]),
+            event(200, [fresh]),
+            event(200, [cached, fresh]),
+            event(200, []),
+            event(503, [failed]),
+        ]
+    )
+    assert report["requests"] == 5 and report["requests_using_fallback"] == 1
+    assert report["failed_model_attempts"] == {"generation": 1}
+    for label in ["all_cached", "uncached", "mixed", "no_completion", "failed"]:
+        assert report["latency_ms"][label] == {"n": 1, "p50": 12.5, "p95": 12.5}

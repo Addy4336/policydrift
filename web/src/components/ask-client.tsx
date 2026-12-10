@@ -101,12 +101,13 @@ export function AskClient({ comparison }: { comparison?: ComparisonContext }) {
       } catch (e) {
         if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
         setResult(null);
-        setError(e instanceof ApiError || e instanceof Error ? e.message : String(e));
+        const message = e instanceof Error ? e.message : String(e);
+        setError(e instanceof ApiError && e.requestId ? message + " · " + t.requestId + " " + e.requestId : message);
       } finally {
         if (abortRef.current === ctrl) setLoading(false);
       }
     },
-    [asOf, language, comparison, t.emptyQuestion],
+    [asOf, language, comparison, t.emptyQuestion, t.requestId],
   );
 
   const showCitation = useCallback((id: number) => {
