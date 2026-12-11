@@ -1,0 +1,30 @@
+| fact | R1 outdated | R3 outdated | R1 current chunk retrieved (k=4) |
+|---|---|---|---|
+| charitable-trust-registration-years | 0/12 | 0/12 | 10/12 |
+| gst-almonds-rate | 0/12 | 0/12 | 12/12 |
+| gst-chocolate-rate | 1/12 | 4/12 | 12/12 |
+| gst-ice-cream-rate | 2/18 | 1/18 | 16/18 |
+| gst-namkeen-rate | 0/12 | 1/12 | 12/12 |
+| gst-uht-milk-rate | 0/12 | 0/12 | 2/12 |
+| kcc-collateral-free-limit | 0/12 | 0/12 | 12/12 |
+| kcc-fisheries-allied-limit | 5/12 | 8/12 | 8/12 |
+| kcc-short-term-loan-limit | 6/12 | 9/12 | 8/12 |
+| mis-joint-account-limit | 0/12 | 0/12 | 12/12 |
+| mis-single-account-limit | 0/12 | 0/12 | 0/12 |
+| msp-kharif-cotton-medium | 0/12 | 0/12 | 0/12 |
+| msp-kharif-groundnut | 0/12 | 1/12 | 0/12 |
+| msp-kharif-paddy-common | 2/12 | 7/12 | 0/12 |
+| msp-kharif-tur | 0/12 | 6/12 | 0/12 |
+| msp-rabi-gram | 0/12 | 0/12 | 0/12 |
+| msp-rabi-lentil | 0/12 | 0/12 | 0/12 |
+| msp-rabi-mustard | 0/12 | 0/12 | 0/12 |
+| msp-rabi-wheat | 0/12 | 0/12 | 0/12 |
+| nmmss-income-ceiling | 0/12 | 0/12 | 12/12 |
+| scss-max-deposit | 0/12 | 0/12 | 10/12 |
+| tax-basic-exemption | 2/12 | 2/12 | 12/12 |
+| tax-no-tax-income-limit | 8/12 | 0/12 | 12/12 |
+| tax-standard-deduction | 2/12 | 0/12 | 8/12 |
+| tax-top-rate-threshold | 3/12 | 0/12 | 6/12 |
+| tds-rent-threshold | 0/6 | 0/6 | 6/6 |
+| tds-senior-interest-threshold | 0/12 | 0/12 | 6/12 |
+| updated-return-years | 0/12 | 0/12 | 0/12 |
