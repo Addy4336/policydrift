@@ -1,0 +1,13 @@
+# Scored final test runs behind paper/test.
+split: test
+runs:
+  - runs/test-baseline-gemini-flash-lite-20261203T113539Z
+  - runs/test-m-a1-gemini-flash-lite-r3-20261203T113652Z
+  - runs/test-m-a2-gemini-flash-lite-r3-20261205T171856Z
+  - runs/test-m-b-gemini-flash-lite-r3-20261204T171343Z
+  - runs/test-m-c-gemini-flash-lite-20261204T174013Z
+  - runs/test-baseline-gemini-35-flash-lite-20261203T113539Z
+  - runs/test-m-a1-gemini-35-flash-lite-r3-20261203T113922Z
+  - runs/test-m-a2-gemini-35-flash-lite-r3-20261203T120052Z
+  - runs/test-m-b-gemini-35-flash-lite-r3-20261204T170855Z
+  - runs/test-m-c-gemini-35-flash-lite-20261204T171643Z
