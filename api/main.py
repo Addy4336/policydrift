@@ -113,7 +113,10 @@ def service() -> DemoService:
     cache = os.environ.get("POLICYDRIFT_CACHE_DIR")
     settings = DemoSettings(
         model_key=os.environ.get("POLICYDRIFT_DEMO_MODEL", DemoSettings.model_key),
-        retriever=os.environ.get("POLICYDRIFT_RETRIEVER", DemoSettings.retriever),
+        retriever=os.environ.get(
+            "POLICYDRIFT_RETRIEVER",
+            "lexical" if os.environ.get("VERCEL") == "1" else DemoSettings.retriever,
+        ),
         cache_dir=Path(cache) if cache else None,
     )
     return DemoService(ROOT, settings)
