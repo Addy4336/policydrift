@@ -19,7 +19,7 @@ Issue = Literal["gold_boundary", "tarun_eligibility", "tarun_evidence"]
 _GOLD = re.compile(r"\bgold\b|सोना|सोने|स्वर्ण|સોનું|સોના|સુવર્ણ", re.I)
 _DURATION = (
     r"(?<![\d.])(?:24\s*[- ]?(?:months?|महीन(?:े|ों|ा)|माह|મહિના(?:ઓ)?|મહિને)"
-    r"|2\s*[- ]?(?:years?|वर्ष|साल|વર્ષ))"
+    r"|(?:2|two|दो|બે)\s*[- ]?(?:years?|वर्ष|साल|વર્ષ))"
 )
 # Record the side of the boundary as well as the duration. Inclusive and
 # exclusive limits share the same numeric value.

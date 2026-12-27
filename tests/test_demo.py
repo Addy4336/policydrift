@@ -192,6 +192,17 @@ def test_explicit_decline_with_marker_has_no_attribution() -> None:
     assert "[1]" not in out["answer"]
 
 
+def test_explicit_decline_cannot_publish_an_uncited_amount() -> None:
+    svc, client = _service()
+    client.complete = lambda request: LLMResponse(  # type: ignore[method-assign]
+        text="NO_ANSWER: No cut is mentioned. The amount is ₹20 lakh.",
+        provider="groq",
+        model="m",
+    )
+    out = svc.ask("Why was the SVANidhi first loan cut?", "en", date(2026, 11, 1))
+    assert out["declined"] and "20 lakh" not in out["answer"]
+
+
 def test_figures_require_evidence_at_the_claim() -> None:
     passages = ["First loan Rs 15,000.", "Second loan Rs 25,000."]
     swapped = validate("First loan Rs. 25,000 [1]. Second loan Rs 15,000 [2].", passages)

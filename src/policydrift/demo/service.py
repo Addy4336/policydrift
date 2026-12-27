@@ -452,7 +452,9 @@ class DemoService:
             warnings = (
                 [m["not_covered"].format(n=len(self.registry))] if shown else [m["no_passage"]]
             )
-            if cited:
+            # A refusal can still contain an uncited correction after NO_ANSWER.
+            # Once sources are hidden, show only the localized coverage message.
+            if cited or (answer_marked_declined and states_figures):
                 answer = warnings[0]
             cited = []
             report = validate(answer, [], says_no_answer=True)

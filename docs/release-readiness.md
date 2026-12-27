@@ -9,7 +9,7 @@
 - Bad JSON, malformed reports, HTTP 422, 429 and 503 responses and offline failures are exercised without a model key. The API rejects invalid bodies without reflecting the submitted text. Request IDs are retained for troubleshooting.
 - The demo reuses up to 256 completions per process in memory. Cold starts, separate workers and eviction can lead to new calls. Existing local SQLite files were left untouched. Research retains its disk cache. The underlying provider still receives submitted content. Avoid personal data.
 - A simulated provider limit switched to the configured fallback. Both models can share a provider quota. Client deadlines and per-process rate limiting do not enforce a global budget.
-- Read-only checks of the existing deployment returned HTTP 200 for the site, health and results. Health reported 440 chunks. The old deployment had no test report. No paid services or fresh model calls were used.
+- Read-only checks of the existing deployment returned HTTP 200 for the site, health and results. Health reported 440 chunks. The old deployment had no test report. These read-only checks preceded the [live provider evaluation](live-release.md).
 
 ## Reproduce locally
 

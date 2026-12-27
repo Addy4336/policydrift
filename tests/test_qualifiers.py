@@ -18,6 +18,9 @@ LIMIT = "Tarun Plus: Rs. 10 lakh and up to Rs. 20 lakhs."
     "answer,expected",
     [
         ("Gold requires at least 24 months [1].", True),
+        ("Gold must be held for at least two years [1].", True),
+        ("सोना कम से कम दो साल रखना होगा [1]।", True),
+        ("સોનું બે વર્ષ કરતાં વધુ રાખવું જોઈએ [1].", True),
         ("सोना कम से कम २४ महीने रखना होगा [1]।", True),
         ("સોનું ૨૪ મહિના કરતાં વધુ રાખવું જોઈએ [1].", True),
         ("Gold: 24 months [1].", False),
