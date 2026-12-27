@@ -56,7 +56,7 @@ function DefTable({ caption, rows }: { caption: string; rows: readonly (readonly
 
 export default function ResearchPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12">
+    <div lang="en" className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12">
       <div className="max-w-3xl">
         <p className="text-sm font-medium text-accent">Research</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Stale by Default</h1>
@@ -104,12 +104,12 @@ export default function ResearchPage() {
           <li className="flex gap-2">
             <span aria-hidden className="text-accent">•</span>
             Hypotheses and analysis were preregistered. The test split is frozen and checksummed and was never used for
-            tuning; all development happened on the dev split.
+            tuning. Development used the dev split.
           </li>
           <li className="flex gap-2">
             <span aria-hidden className="text-accent">•</span>
-            Answers are scored by a deterministic matcher first and an LLM judge for undecided cases, calibrated against
-            human labels. Inference uses paired exact tests with Holm correction and fact-cluster bootstrap intervals.
+            Answers are scored by a deterministic matcher first and an LLM judge for undecided cases, checked against
+            a small set of supplied labels. Independent validation remains open. Inference uses paired exact tests with Holm correction and fact-cluster bootstrap intervals.
           </li>
         </ul>
       </section>

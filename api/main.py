@@ -18,6 +18,7 @@ from time import perf_counter
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, StringConstraints
@@ -47,6 +48,15 @@ app = FastAPI(
         "with validated citations and rule-change flags."
     ),
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # FastAPI's default validation details include rejected values, sometimes the entire body.
+    return JSONResponse(
+        {"detail": "Check the question (3 to 500 characters), language (en, hi, gu) and date."},
+        status_code=422,
+    )
 
 
 @app.middleware("http")

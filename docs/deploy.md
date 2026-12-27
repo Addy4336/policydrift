@@ -21,7 +21,7 @@ Project environment variables (Vercel dashboard, Settings, Environment Variables
 | `GROQ_API_KEY` | your Groq key (type Sensitive). Add it yourself; it is never stored in the repository |
 | `POLICYDRIFT_CORS` | `https://policydrift-lime.vercel.app,http://localhost:3000` |
 
-The bundle sets `POLICYDRIFT_RETRIEVER=lexical` and keeps the LLM cache in `/tmp`. After changing an
+The bundle sets `POLICYDRIFT_RETRIEVER=lexical` and keeps up to 256 demo completions in process memory. After changing an
 environment variable, redeploy with the command above.
 
 ## Web (`policydrift`)

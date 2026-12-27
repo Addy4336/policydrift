@@ -9,17 +9,19 @@ It applies the two mitigations that worked on the dev split:
 
 A second, unfiltered search finds superseded (or not yet in force) versions of the same schemes;
 those are not shown to the model but are returned as ``conflicts`` so the user sees that the rule
-changed. Every LLM call goes through the cached, rate-limited client. The demo keeps its own LLM
-and embedding caches under ``.cache/demo/`` so it never writes to the research caches.
+changed. The rate-limited demo client caches completions in memory.
+Only embedding vectors use the separate demo cache directory.
 """
 
 from __future__ import annotations
 
 import shutil
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from threading import Lock
 from typing import Any, Literal
 
 from policydrift.agents.mitigations import system_for
@@ -197,6 +199,45 @@ def _excerpt(text: str, limit: int = 420) -> str:
     return text if len(text) <= limit else text[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
+def _fail_on_backoff(seconds: float) -> None:
+    # The shared client sleeps even after its last attempt. Free the HTTP worker
+    # on provider backoff or local rate limits and let complete() try the fallback.
+    raise LLMError("Demo provider temporarily unavailable")
+
+
+class _DemoCache(ResponseCache):
+    """Bound process memory and keep prompts and completions out of SQLite."""
+
+    def __init__(self) -> None:
+        self._lock = Lock()
+        self._responses: OrderedDict[str, LLMResponse] = OrderedDict()
+
+    def get(self, request: LLMRequest) -> LLMResponse | None:
+        key = request.cache_key()
+        with self._lock:
+            response = self._responses.get(key)
+            if response is None:
+                return None
+            self._responses.move_to_end(key)
+            return response.model_copy(update={"cached": True})
+
+    def put(self, request: LLMRequest, response: LLMResponse) -> None:
+        key = request.cache_key()
+        with self._lock:
+            self._responses[key] = response.model_copy()
+            self._responses.move_to_end(key)
+            if len(self._responses) > 256:
+                self._responses.popitem(last=False)
+
+    def __len__(self) -> int:
+        with self._lock:
+            return len(self._responses)
+
+    def close(self) -> None:
+        with self._lock:
+            self._responses.clear()
+
+
 class DemoService:
     def __init__(self, root: Path, settings: DemoSettings | None = None) -> None:
         self.root = root
@@ -262,9 +303,13 @@ class DemoService:
             assert isinstance(rpm, dict)
             env = read_env_file(self.root / ".env")
             keys = {p: os.environ.get(v) or env.get(v, "") for p, v in KEY_VARS.items()}
-            self.cache_dir.mkdir(parents=True, exist_ok=True)
-            cache = ResponseCache(self.cache_dir / "llm.sqlite")
-            self._client = LLMClient(cache, keys, {str(k): int(v) for k, v in rpm.items()})
+            self._client = LLMClient(
+                _DemoCache(),
+                keys,
+                {str(k): int(v) for k, v in rpm.items()},
+                max_attempts=1,
+                sleep=_fail_on_backoff,
+            )
         return self._client
 
     # -- public API ---------------------------------------------------------------------------

@@ -83,7 +83,7 @@ The research pipeline and the demo share one Python package, `src/policydrift`. 
 
 | Area | Choices |
 |---|---|
-| Language models | Gemini and Groq free tiers behind one client: SQLite response cache keyed by request hash, per-provider rate limits, retries |
+| Language models | Gemini and Groq free tiers behind one client: per-provider rate limits, SQLite caching and retries for research, bounded memory caching and model fallback for the demo |
 | Retrieval | `intfloat/multilingual-e5-base`, exact cosine search with scheme, version, language and date filters; pgvector schema for Supabase |
 | Backend | Python 3.12, uv, pydantic, Typer CLI, FastAPI |
 | Front end | Next.js 16, TypeScript (strict), Tailwind CSS; Noto Sans Devanagari and Gujarati |
