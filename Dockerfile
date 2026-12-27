@@ -14,9 +14,9 @@ WORKDIR /app
 # Dependencies first (CPU-only torch keeps the image small).
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
-RUN uv sync --frozen --no-dev --no-install-project \
+RUN uv sync --frozen --no-dev --extra dense --no-install-project \
  && uv pip install --no-cache torch --index-url https://download.pytorch.org/whl/cpu --reinstall \
- && uv sync --frozen --no-dev --inexact
+ && uv sync --frozen --no-dev --extra dense --inexact
 
 COPY api ./api
 COPY configs/models.yaml ./configs/models.yaml
