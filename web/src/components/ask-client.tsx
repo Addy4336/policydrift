@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { LoanPreview, PolicyMasthead } from "./policy-masthead";
 import { ApiError, ask, getExamples } from "@/lib/api";
 import { formatDate, todayISO } from "@/lib/format";
-import { LANGUAGE_NAMES } from "@/lib/i18n";
+import { LANGUAGE_NAMES, STRINGS } from "@/lib/i18n";
 import { LANGUAGES, type AskResponse, type Examples, type Language } from "@/lib/types";
 import {
   AnswerText,
@@ -22,12 +23,17 @@ interface Asked {
   language: Language;
 }
 
-export function AskClient() {
-  const { language, setLanguage, t } = useLanguage();
+type ComparisonContext = { language: Language; date: string; context: string };
+
+export function AskClient({ comparison }: { comparison?: ComparisonContext }) {
+  const preference = useLanguage();
+  const language = comparison?.language ?? preference.language;
+  const { setLanguage } = preference;
+  const t = STRINGS[language];
   const ids = { q: useId(), date: useId(), dateHelp: useId(), lang: useId() };
 
   const [today, setToday] = useState("");
-  const [asOf, setAsOf] = useState("");
+  const [asOf, setAsOf] = useState(comparison?.date ?? "");
   const [question, setQuestion] = useState("");
   const [examples, setExamples] = useState<Examples | null>(null);
   const [loading, setLoading] = useState(false);
@@ -50,31 +56,40 @@ export function AskClient() {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    getExamples()
+    if (comparison) return;
+    const controller = new AbortController();
+    getExamples(controller.signal)
       .then((ex) => {
-        if (!cancelled) setExamples(ex);
+        if (!controller.signal.aborted) setExamples(ex);
       })
       .catch(() => {
-        if (!cancelled) setExamples(null);
+        if (!controller.signal.aborted) setExamples(null);
       });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    return () => controller.abort();
+  }, [comparison]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
   const submit = useCallback(
     async (q: string) => {
+      if (abortRef.current || !questionRef.current?.form?.reportValidity()) return;
       const trimmed = q.trim();
       if (!trimmed) {
         setValidation(t.emptyQuestion);
         questionRef.current?.focus();
         return;
       }
+      if (!comparison && Array.from(trimmed).length < 3) {
+        setValidation({
+          en: "Enter at least 3 characters.",
+          hi: "कम से कम 3 अक्षर लिखें।",
+          gu: "ઓછામાં ઓછા 3 અક્ષરો લખો.",
+        }[language]);
+        questionRef.current?.focus();
+        return;
+      }
       setValidation(null);
-      abortRef.current?.abort();
+      setResult(null);
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       setLoading(true);
@@ -83,24 +98,32 @@ export function AskClient() {
       setAsked({ question: trimmed, language });
       try {
         const res = await ask(
-          { question: trimmed, language, ...(asOf ? { as_of: asOf } : {}) },
+          { question: comparison ? comparison.context + " — " + trimmed : trimmed, language, ...(asOf ? { as_of: asOf } : {}) },
           ctrl.signal,
         );
         if (ctrl.signal.aborted) return;
         setResult(res);
-        requestAnimationFrame(() => {
-          resultRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-        });
       } catch (e) {
         if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
         setResult(null);
-        setError(e instanceof ApiError || e instanceof Error ? e.message : String(e));
+        const message = e instanceof Error ? e.message : String(e);
+        setError(e instanceof ApiError && e.requestId ? message + " · " + t.requestId + " " + e.requestId : message);
       } finally {
-        if (abortRef.current === ctrl) setLoading(false);
+        if (abortRef.current === ctrl) {
+          abortRef.current = null;
+          setLoading(false);
+        }
       }
     },
-    [asOf, language, t.emptyQuestion],
+    [asOf, language, comparison, t.emptyQuestion, t.requestId],
   );
+
+  useEffect(() => {
+    if (!result || loading) return;
+    const panel = resultRef.current;
+    panel?.focus({ preventScroll: true });
+    panel?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  }, [result, loading]);
 
   const showCitation = useCallback((id: number) => {
     setActive((prev) => ({ id, n: (prev?.n ?? 0) + 1 }));
@@ -118,13 +141,9 @@ export function AskClient() {
   const isPast = asOf !== "" && today !== "" && asOf < today;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12">
-      <div className="max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.askTitle}</h1>
-        <p className="mt-2 text-muted">{t.askIntro}</p>
-      </div>
-
-      <Card as="div" className="mt-6 p-4 sm:p-6">
+    <div className={comparison ? "" : "mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12"}>
+      {!comparison && <PolicyMasthead language={language} />}
+      <Card as="div" className="question-panel p-4 sm:p-6">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -133,13 +152,13 @@ export function AskClient() {
           className="space-y-5"
           aria-busy={loading}
         >
-          <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+          {!comparison && <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
             <fieldset>
               <legend id={ids.lang} className="mb-1.5 text-sm font-medium">
                 {t.languageLabel}
               </legend>
               <div role="radiogroup" aria-labelledby={ids.lang} className="inline-flex rounded-lg border border-border bg-surface-2 p-1">
-                {LANGUAGES.map((l) => {
+                {LANGUAGES.map((l, index) => {
                   const selected = l === language;
                   return (
                     <button
@@ -147,6 +166,17 @@ export function AskClient() {
                       type="button"
                       role="radio"
                       aria-checked={selected}
+                      tabIndex={selected ? 0 : -1}
+                      onKeyDown={(event) => {
+                        const key = event.key;
+                        const step = key === "ArrowRight" || key === "ArrowDown" ? 1
+                          : key === "ArrowLeft" || key === "ArrowUp" ? -1 : 0;
+                        if (!step) return;
+                        event.preventDefault();
+                        const next = (index + step + LANGUAGES.length) % LANGUAGES.length;
+                        setLanguage(LANGUAGES[next]);
+                        event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+                      }}
                       lang={l}
                       onClick={() => setLanguage(l)}
                       className={`min-w-[5.5rem] rounded-md px-3 py-1.5 text-sm transition-colors ${
@@ -160,7 +190,7 @@ export function AskClient() {
               </div>
             </fieldset>
 
-            <div className="md:max-w-xs">
+            <div className="rule-date">
               <label htmlFor={ids.date} className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
                 <CalendarIcon className="h-4 w-4 text-muted" />
                 {t.asOfLabel}
@@ -171,7 +201,7 @@ export function AskClient() {
                   type="date"
                   value={asOf}
                   max={today || undefined}
-                  min="2000-01-01"
+                  min="2015-01-01"
                   onChange={(e) => setAsOf(e.target.value)}
                   aria-describedby={ids.dateHelp}
                   className="tnum h-10 rounded-lg border border-border bg-surface px-3 text-sm focus:border-accent"
@@ -190,7 +220,7 @@ export function AskClient() {
                 {t.asOfHelp}
               </p>
             </div>
-          </div>
+          </div>}
 
           <div>
             <label htmlFor={ids.q} className="mb-1.5 block text-sm font-medium">
@@ -206,48 +236,24 @@ export function AskClient() {
                 if (validation) setValidation(null);
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                if (!e.nativeEvent.isComposing && e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                   e.preventDefault();
-                  void submit(question);
+                  e.currentTarget.form?.requestSubmit();
                 }
               }}
               rows={3}
-              maxLength={1000}
+              maxLength={comparison ? 497 - comparison.context.length : 500}
               placeholder={t.questionPlaceholder}
               aria-invalid={validation ? true : undefined}
               aria-describedby={validation ? `${ids.q}-err` : undefined}
-              className="block w-full resize-y rounded-lg border border-border bg-surface px-3.5 py-3 text-base leading-relaxed placeholder:text-muted/70 focus:border-accent"
+              className="block w-full resize-y rounded-lg border border-border bg-surface px-3.5 py-3 text-base leading-relaxed placeholder:text-muted focus:border-accent"
             />
             {validation ? (
-              <p id={`${ids.q}-err`} className="mt-1.5 text-sm text-danger">
+              <p role="alert" id={`${ids.q}-err`} className="mt-1.5 text-sm text-danger">
                 {validation}
               </p>
             ) : null}
           </div>
-
-          {exampleList.length > 0 ? (
-            <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted">{t.examples}</p>
-              <ul className="flex flex-wrap gap-2">
-                {exampleList.map((ex) => (
-                  <li key={ex}>
-                    <button
-                      type="button"
-                      lang={language}
-                      onClick={() => {
-                        setQuestion(ex);
-                        void submit(ex);
-                      }}
-                      disabled={loading}
-                      className="rounded-full border border-border bg-surface-2 px-3 py-1.5 text-left text-sm text-text transition-colors hover:border-accent hover:bg-accent-soft disabled:opacity-60"
-                    >
-                      {ex}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
             <p className="tnum text-xs text-muted">
@@ -257,19 +263,39 @@ export function AskClient() {
                 </>
               ) : null}
             </p>
+            {loading && (
+              <button
+                type="button"
+                onClick={() => {
+                  abortRef.current?.abort();
+                  abortRef.current = null;
+                  setLoading(false);
+                  questionRef.current?.focus();
+                }}
+              >
+                {{ en: "Cancel", hi: "रद्द करें", gu: "રદ કરો" }[language]}
+              </button>
+            )}
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-surface transition-colors hover:bg-accent-strong disabled:cursor-progress disabled:opacity-80"
+              className="inline-flex min-h-11 items-center gap-3 rounded-lg bg-accent px-5 text-sm font-semibold text-surface transition-colors hover:bg-accent-strong disabled:cursor-progress disabled:opacity-80"
             >
               {loading ? <SpinnerIcon /> : null}
               {loading ? t.submitting : t.submit}
+              {!loading && <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden><path d="M2 9h14M10 3l6 6-6 6"/></svg>}
             </button>
           </div>
         </form>
       </Card>
 
-      <div ref={resultRef} className="scroll-mt-20" aria-live="polite">
+      <div
+        ref={resultRef}
+        className="scroll-mt-20"
+        role={result ? "region" : undefined}
+        aria-labelledby={result ? "answer-heading" : undefined}
+        tabIndex={result ? -1 : undefined}
+      >
         {loading ? <ResultSkeleton label={t.submitting} /> : null}
         {!loading && error ? (
           <div className="mt-8">
@@ -334,6 +360,36 @@ export function AskClient() {
           </div>
         ) : null}
       </div>
+      {!comparison && (
+        <div className="mt-7 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_19rem] md:gap-14">
+          {exampleList.length > 0 ? (
+            <div>
+              <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted">{t.examples}</p>
+              <ul className="divide-y divide-border">
+                {exampleList.map((ex) => (
+                  <li key={ex}>
+                    <button
+                      type="button"
+                      lang={language}
+                      onClick={() => {
+                        setQuestion(ex);
+                        void submit(ex);
+                      }}
+                      disabled={loading}
+                      className="example-row"
+                    >
+                      {ex}
+                      <svg width="16" height="16" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          <LoanPreview language={language}/>
+        </div>
+      )}
     </div>
   );
 }

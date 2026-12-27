@@ -4,7 +4,7 @@
     cd deploy/vercel-api && npx vercel deploy --prod
 
 The bundle holds the policydrift package, the FastAPI app, the chunks, the version registry, the
-dev split (for example questions) and the dev results. It never contains the test split, raw
+dev split (for example questions) and both aggregate reports. It never contains the test split, raw
 sources, runs or caches. It uses the lexical retriever, because a serverless function cannot load
 the e5-base embedding model; the research always uses e5-base.
 """
@@ -23,6 +23,7 @@ FILES = [
     "data/processed/chunks.jsonl",
     "data/benchmark/dev/items.jsonl",
     "paper/dev/results.md",
+    "paper/test/results.md",
 ]
 REQUIREMENTS = """\
 fastapi>=0.115

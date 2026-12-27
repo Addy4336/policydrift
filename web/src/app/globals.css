@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f6f3;
+  --bg: #f8f8f4;
   --surface: #ffffff;
   --surface-2: #f0f1ed;
   --border: #dcdfd9;
   --border-strong: #c3c8c0;
-  --text: #1a1e23;
+  --text: #152339;
   --muted: #59616c;
-  --accent: #1d5a85;
-  --accent-strong: #154766;
-  --accent-soft: #e5eef5;
+  --accent: #194f98;
+  --accent-strong: #123e7b;
+  --accent-soft: #e5eefb;
   --ok: #1d7347;
   --ok-soft: #e4f2e9;
   --warn: #855600;
@@ -18,7 +18,7 @@
   --warn-border: #e2c37c;
   --danger: #a1382a;
   --danger-soft: #fae9e6;
-  --focus: #1d5a85;
+  --focus: #194f98;
   color-scheme: light;
 }
 
@@ -97,12 +97,6 @@ body {
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
-}
-
-@media (prefers-color-scheme: dark) {
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.85);
-  }
 }
 
 @keyframes flash-ring {
@@ -211,4 +205,90 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 .md td {
   white-space: nowrap;
+}
+
+
+/* Editorial headings, with the native script fonts retained for Hindi and Gujarati. */
+.wordmark, main h1:lang(en) {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -.036em;
+  font-weight: 600;
+}
+.wordmark { font-size: 1.32rem; line-height: 1.2; }
+main h1 { text-wrap: balance; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.4; }
+main h1:lang(en) { font-size: clamp(2.15rem, 4vw, 3.35rem); line-height: 1.08; }
+.policy-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.35rem;
+}
+.policy-masthead p { line-height: 1.65; }
+.archive { width: 32%; flex: none; color: var(--accent); }
+.question-panel {
+  border-color: var(--border-strong);
+  box-shadow: 0 5px 16px -8px rgb(20 46 90 / .15);
+}
+.question-panel textarea, .question-panel input { border-color: var(--border-strong); }
+.question-panel textarea:focus { border-color: var(--accent); }
+.question-panel [role=radio] { min-height: 2.25rem; }
+.question-panel [aria-checked=true] { background: var(--accent); color: var(--surface); }
+.rule-date { display: grid; grid-template-columns: auto minmax(0, 13rem); gap: 0 1rem; }
+.rule-date label { grid-column: 1/-1; }
+.rule-date p { margin: 0; align-self: center; line-height: 1.5; }
+.loan-preview {
+  max-width: 22rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: .85rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.example-row {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  padding: .75rem 0;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font-size: .9375rem;
+}
+.example-row:disabled { opacity: .6; }
+.example-row svg { color: var(--accent); flex-shrink: 0; }
+button:enabled, select { cursor: pointer; }
+::selection { background: var(--accent); color: var(--surface); }
+textarea, input { caret-color: var(--accent); }
+html { scroll-padding-top: 5rem; scrollbar-color: var(--border-strong) var(--bg); }
+@media (hover: hover) and (pointer: fine) {
+  .example-row:enabled:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+  .loan-preview:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .example-row svg { transition: transform 150ms ease-out; }
+    .example-row:enabled:hover svg { transform: translateX(3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin, .animate-pulse { animation: none; }
+  .transition-colors { transition: none; }
+}
+@media (max-width: 47.99rem) {
+  .archive { display: none; }
+  .policy-masthead p { font-size: .9rem; }
+  .rule-date { display: block; }
+  .rule-date p { margin-top: .4rem; }
+  .question-panel fieldset { min-width: 0; }
+  .question-panel [role=radiogroup] { display: flex; }
+  .question-panel [role=radio] { min-width: 0; flex: 1; padding-inline: .25rem; }
+  .question-panel textarea { min-height: 5.5rem; }
+  .question-panel form > div { gap: .8rem; }
+  .question-panel form > * { margin-bottom: .9rem; }
+  .question-panel form > :last-child { margin-bottom: 0; }
+  .question-panel form > div:last-child { padding-top: .8rem; }
+}
+@media (max-width: 24rem) {
+  header .wordmark { font-size: 1.05rem; }
+  header > div:first-child { gap: .25rem; padding-inline: .65rem; }
+  header nav a { padding-inline: .33rem; }
 }

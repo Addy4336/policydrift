@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getResults } from "@/lib/api";
 import type { Results } from "@/lib/types";
 import { HistoryIcon } from "./icons";
-import { MarkdownView } from "./markdown-view";
+import { ResultsExplorer } from "./results-explorer";
 import { Badge, Card, ErrorNotice, Skeleton } from "./ui";
 
 export function ResultsClient() {
@@ -49,16 +49,21 @@ export function ResultsClient() {
         </div>
         {results.test ? (
           <div className="mt-4">
-            <MarkdownView source={results.test} />
+            <p className="mb-3 max-w-3xl text-sm text-muted">
+              Two Gemini models answered in three languages using English evidence. The R3 estimate missed
+              the preregistered 2% lower-bound criterion. Neither language contrast was significant.
+              Compare refusals and correct answers alongside stale rates. The analysis uses the paired
+              fallback for H2 and excludes one unresolved checker label.
+            </p>
+            <ResultsExplorer source={results.test} />
           </div>
         ) : (
           <Card as="div" className="mt-3 flex items-start gap-3 border-dashed p-4 sm:p-5">
             <HistoryIcon className="mt-0.5 h-5 w-5 shrink-0 text-muted" />
             <div className="text-sm">
-              <p className="font-medium">Final test run pending</p>
+              <p className="font-medium">Test report unavailable</p>
               <p className="mt-1 text-muted">
-                The test split is frozen and checksummed. It is run once, with the preregistered configurations, after
-                the analysis plan was frozen. Its results will appear here when that run is complete.
+                This API has no published test report. Development results are shown separately.
               </p>
             </div>
           </Card>
@@ -77,7 +82,7 @@ export function ResultsClient() {
           scoring judge. They are useful for direction but are not evidence for or against the hypotheses.
         </p>
         <div className="mt-4">
-          <MarkdownView source={results.dev} />
+          <ResultsExplorer source={results.dev} />
         </div>
       </section>
     </div>

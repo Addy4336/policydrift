@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSchemes } from "@/lib/api";
 import { dateValue, formatDate, todayISO } from "@/lib/format";
@@ -123,7 +124,7 @@ function VersionRow({ v }: { v: SchemeVersion }) {
 }
 
 export function SchemesClient() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [schemes, setSchemes] = useState<Scheme[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [today, setToday] = useState<number | null>(null);
@@ -206,6 +207,11 @@ export function SchemesClient() {
                       {s.versions.length} {s.versions.length === 1 ? "version" : "versions"}
                     </span>
                   </div>
+                  {s.id === "pm-svanidhi" && (
+                    <Link href={"/compare/pm-svanidhi?lang=" + language} className="mt-3 inline-block text-sm font-semibold text-accent-strong underline">
+                      {{ en: "Compare the second loan", hi: "दूसरे ऋण की तुलना करें", gu: "બીજી લોનની સરખામણી કરો" }[language]} →
+                    </Link>
+                  )}
                   <Timeline scheme={s} today={today} />
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-sm">

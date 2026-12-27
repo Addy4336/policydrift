@@ -218,7 +218,7 @@ export function ChecksPanel({
       <CardHeading
         id="checks-heading"
         aside={
-          citationsOk && !checks.uncited && allNumbersOk ? (
+          citationsOk && !checks.uncited && allNumbersOk && !checks.qualifier_issues?.length ? (
             <Badge tone="ok">
               <CheckIcon className="h-3.5 w-3.5" /> OK
             </Badge>
@@ -240,6 +240,13 @@ export function ChecksPanel({
               <span className="tnum text-muted"> ({checks.invalid_markers.map((m) => `[${m}]`).join(" ")})</span>
             ) : null}
           </CheckRow>
+          {checks.qualifier_references?.map(ref => (
+            <CheckRow key={ref.url} ok={false}>
+              <a href={ref.url} target="_blank" rel="noreferrer" className="text-accent-strong underline">
+                {t.viewOfficial} · {ref.title}
+              </a>
+            </CheckRow>
+          ))}
           {checks.uncited ? <CheckRow ok={false}>{t.uncited}</CheckRow> : null}
         </ul>
         <div>
@@ -365,6 +372,10 @@ export function RunMeta({ res, ctx }: { res: AskResponse; ctx: Ctx }) {
         <dd className="truncate font-mono">{res.model}</dd>
         <dt className="text-muted">{t.latency}</dt>
         <dd>{formatLatency(res.latency_ms)}</dd>
+        {res.request_id && <>
+          <dt className="text-muted">{t.requestId}</dt>
+          <dd className="break-all font-mono">{res.request_id}</dd>
+        </>}
         <dt className="text-muted">Cache</dt>
         <dd>{res.cached ? t.cached : t.live}</dd>
       </dl>
