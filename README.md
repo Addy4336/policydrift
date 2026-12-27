@@ -1,5 +1,10 @@
 # PolicyDrift
 
+[Watch the local walkthrough](docs/policydrift-demo.webm) · [Review a policy change](docs/policy-updates.md) · [Inspect the research evidence](docs/research-evidence.md)
+
+The recording uses the production build and archived reports served locally. The draft features await release. On the [held-out R3 comparison](paper/test/tables/h3_r3.md), the checker reduced stale answers from 6.9% to 1.6% over 189 matched pairs, with higher refusals and 2.2× token use. The [baseline](paper/test/tables/h1.md) missed the preregistered lower-bound criterion.
+
+
 **Do RAG agents answer from the rule they retrieved, or from the one they remember?**
 
 Government rules change: loan limits, subsidy caps, tax rates, eligibility thresholds. A retrieval-augmented LLM can have the current rule in its context and still answer with an older one. PolicyDrift measures how often that happens for Indian government schemes in English, Hindi and Gujarati, tests which mitigations fix it, and ships the result as a working multilingual assistant that cites official sources, names the rule version it used and flags when a rule has changed.
@@ -46,7 +51,7 @@ Pre-registered hypotheses ([docs/preregistration.md](docs/preregistration.md), f
 | Version filtering removes stale answers, but costs refusals and needs correct dates | R1: M-c 17.9% → 0.0%, with 13% refusals; with inverted dates, refusals nearly double |
 | No Hindi or Gujarati penalty on dev | hi vs en: no difference; gu slightly better than en |
 
-Intervals are bootstrapped over facts, since answers about the same fact are not independent. With 14 dev facts they are wide. The confirmatory test-split results (28 facts) are being produced by `scripts/finish_final.py` and will appear in `paper/test/`.
+Intervals are bootstrapped over facts, since answers about the same fact are not independent. With 14 dev facts they are wide. See the [separate held-out report](paper/test/results.md) and [audit](docs/research-evidence.md).
 
 **Scorer validation.** A deterministic number matcher scores answers first and an LLM judge (gpt-oss-120b) handles the rest. Against 105 human labels the agreement is κ = 1.0 on a random sample of 45 and κ = 0.83 on a stratified sample of 60 that over-represents rare outcomes. Both samples were labelled by one person, which is a stated limitation.
 
@@ -109,7 +114,7 @@ uv run policydrift paper --manifest paper/runs.dev.yaml            # all tables 
 uv run pytest && uv run mypy src && uv run ruff check .
 ```
 
-The final test run is `uv run --no-sync python scripts/finish_final.py` (see [docs/final_run.md](docs/final_run.md)). Every LLM response is cached, so a rerun costs no quota.
+The final test run is `uv run --no-sync python scripts/finish_final.py` (see [docs/final_run.md](docs/final_run.md)). Uncached calls consume quota. Use the report-only commands in the [audit](docs/research-evidence.md) for existing scored runs.
 
 ## Limitations
 
@@ -127,6 +132,6 @@ src/policydrift/ ingest, retrieval, llm, bench, experiments, agents, scoring, an
 api/             FastAPI app
 web/             Next.js app
 configs/         models, dev experiments, final (test) experiments
-paper/           generated tables and figures (dev now, test after the final run)
+paper/           generated tables and figures (development and held-out)
 docs/            pre-registration, related work, retrieval notes, dev results
 ```

@@ -5,9 +5,9 @@ import remarkGfm from "remark-gfm";
 const SECTION_TITLES: Record<string, string> = {
   label_distribution: "Label distribution by run",
   h1: "H1 · Outdated answers with the current rule retrieved",
-  h1_all_answers: "H1 · All answers (refusals and other labels included)",
+  h1_all_answers: "H1 · All answers (including retrieval misses)",
   h2: "H2 · Hindi and Gujarati versus English",
-  h3_r3: "H3 · Mitigations at R3 (confirmatory)",
+  h3_r3: "H3 · Mitigations at R3 with the current value retrieved",
   h3_r3_all_answers: "H3 · Mitigations at R3, all answers",
   mitigations_r1_descriptive: "Mitigations at R1 (descriptive)",
   per_fact: "Per fact",

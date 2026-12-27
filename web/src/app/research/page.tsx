@@ -70,6 +70,10 @@ export default function ResearchPage() {
         </p>
       </div>
 
+      <div className="mt-8">
+        <ResultsClient />
+      </div>
+
       <section aria-labelledby="method" className="mt-10">
         <h2 id="method" className="text-lg font-semibold">
           Method
@@ -109,10 +113,6 @@ export default function ResearchPage() {
           </li>
         </ul>
       </section>
-
-      <div className="mt-12">
-        <ResultsClient />
-      </div>
     </div>
   );
 }
