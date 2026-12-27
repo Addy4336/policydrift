@@ -49,7 +49,7 @@ export function SvanidhiComparison() {
   const preference = useLanguage();
   const language = LANGUAGES.find(l => l === search.get("lang")) ?? preference.language;
   const requested = search.get("date");
-  const day = validDate(requested) ? requested : versions[1].published;
+  const day = validDate(requested) ? requested : todayISO();
   const t = copy[language];
   const selected = versions.find(v => v.start <= day && (!v.end || day <= v.end));
   const [shared, setShared] = useState("");
@@ -97,8 +97,8 @@ export function SvanidhiComparison() {
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border-strong pt-5">
           {versions.map((v, i) => <button key={v.version} aria-pressed={selected === v}
-            onClick={() => change(language, v.published)} className="rounded-full border border-border-strong px-4 py-2 text-sm aria-pressed:bg-surface aria-pressed:font-semibold">
-            {i ? t.current : t.old} · {money(v.amount)}
+            onClick={() => change(language, v.start)} className="rounded-full border border-border-strong px-4 py-2 text-sm aria-pressed:bg-surface aria-pressed:font-semibold">
+            {i === versions.length - 1 ? t.current : t.old} · {money(v.amount)}
           </button>)}
         </div>
         <p className="mt-4 text-sm text-muted">{t.provisional}</p>
@@ -112,7 +112,7 @@ export function SvanidhiComparison() {
         {versions.map((v, i) => {
           const [before, after] = v.passage.split(v.quote);
           return <section key={v.version} className={`rounded-xl border bg-surface p-5 ${selected === v ? "border-accent" : "border-border"}`}>
-            <h3 className="font-semibold">{i ? t.current : t.old} · {money(v.amount)}</h3>
+            <h3 className="font-semibold">{i === versions.length - 1 ? t.current : t.old} · {money(v.amount)}</h3>
             <p className="mt-1 text-sm text-muted">{formatDate(v.published, language)} {selected === v && "· " + t.selected}</p>
             <blockquote lang="en" className="my-4 text-sm leading-7">{before}<mark className="rounded bg-accent-soft px-0.5 text-accent-strong">{v.quote}</mark>{after}</blockquote>
             <a className="text-sm font-medium text-accent-strong underline" href={v.url} target="_blank" rel="noreferrer">{t.source} ↗</a>

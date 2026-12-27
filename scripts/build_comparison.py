@@ -40,6 +40,8 @@ def comparison() -> list[dict[str, object]]:
 
 
 if __name__ == "__main__":
+    if OUTPUT.exists() and len(json.loads(OUTPUT.read_text(encoding="utf-8"))) > 2:
+        raise SystemExit("Reviewed updates exist. Use scripts.policy_update to append versions.")
     OUTPUT.write_text(
         json.dumps(comparison(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
