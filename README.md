@@ -1,5 +1,7 @@
 # PolicyDrift
 
+[Measurement paper draft](paper/measurement-paper.md) · [Retrieval tables](paper/measurement.md) · [Source adjudication](docs/kcc-adjudication.md)
+
 [Watch the local walkthrough](docs/policydrift-demo.webm) · [Review a policy change](docs/policy-updates.md) · [Inspect the research evidence](docs/research-evidence.md)
 
 The recording uses the production build and archived reports served locally. See the [publication audit](docs/publication-audit.md) for evidence checks, fact-level sensitivity and limits on mitigation claims. On the [held-out R3 comparison](paper/test/tables/h3_r3.md), the checker reduced stale answers from 6.9% to 1.6% over 189 matched pairs, with higher refusals and 2.2× token use. The [baseline](paper/test/tables/h1.md) missed the preregistered lower-bound criterion.

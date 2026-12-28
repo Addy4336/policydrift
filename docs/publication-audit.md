@@ -23,6 +23,8 @@ The cited set spans 19 facts with 8/190 stale, compared with 17 facts and 13/190
 
 ## Two disputed gold labels
 
+**Update following [source adjudication](kcc-adjudication.md).** The August 2026 ministry answer supports ₹3 lakh for crop benefits and ₹2 lakh for allied-only benefits. The latter does not establish a general loan sanction limit. Withhold both facts from claims about verified changes. The November effective instrument remains unconfirmed. The [measurement supplement](../paper/measurement.md) now includes both the exclusion and retrieval-only date stress tests.
+
 [RBI/2025-26/193, clause (iii)](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13270) specifies ₹3 lakh overall and ₹2 lakh for allied-only borrowers for FY 2025–26. The [PIB backgrounder](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238004&lang=2) reports increases to ₹5 lakh while separately discussing concessional rates up to ₹3 lakh. A credit limit and an interest benefit ceiling can differ. The RBI circular alone does not resolve the 1 November 2026 study date.
 
 Keep the frozen labels. Report the paired exclusions of kcc-short-term-loan-limit and kcc-fisheries-allied-limit separately. The checker goes from 8 to 3 stale across 177 pairs with a change interval reaching zero. Before asserting either amount as legally applicable, obtain the FY 2026–27 implementation instrument and document its borrower scope and effective date. The collateral-free limit is a separate fact.

@@ -35,6 +35,164 @@ class Offline:
         raise RuntimeError("Missing frozen vector. Refusing to recompute retrieval.")
 
 
+def overlap(pairs):
+    counts = Counter(pairs)
+    both, numeric, cited, neither = [
+        counts[key] for key in ((True, True), (True, False), (False, True), (False, False))
+    ]
+    total = counts.total()
+    return [total, both, numeric, cited, neither, f"{100 * (numeric + cited) / total:.1f}%"]
+
+
+def plot_overlap(groups):
+    """The off-diagonal cells are the two directions of disagreement."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+
+    fig, axes = plt.subplots(1, 3, figsize=(8, 3.3))
+    for ax, (name, _, both, n, c, neither, rate), title in zip(
+        axes, groups[:3], ["Unrestricted", "Current only", "Both versions"], strict=True
+    ):
+        ax.set(xlim=(0, 2), ylim=(2, 0), aspect="equal")
+        ax.set_xticks([0.5, 1.5], ["Cited", "Uncited"])
+        ax.set_yticks([0.5, 1.5], ["Match", "No match"] if ax is axes[0] else [])
+        ax.tick_params(length=0, labelsize=9)
+        ax.set_title(f"{name}   {title}", fontsize=10, weight="bold", pad=9)
+        for i, value in enumerate((both, n, c, neither)):
+            x, y = i % 2, i // 2
+            color = "#f8d4a4" if x != y else "#e2eef2"
+            ax.add_patch(Rectangle((x, y), 1, 1, fc=color, ec="white", lw=2))
+            ax.text(
+                x + 0.5, y + 0.5, str(value), ha="center", va="center", fontsize=16, color="#173443"
+            )
+        ax.set_xlabel(f"{rate} disagreement", fontsize=10, labelpad=8)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    fig.subplots_adjust(left=0.115, right=0.99, bottom=0.23, top=0.88, wspace=0.16)
+    fig.savefig("paper/measurement.png", dpi=300)
+    plt.close(fig)
+
+
+def measurement(ret, facts, contexts):
+    """No model responses or scores enter the retrieval analysis."""
+    from policydrift.retrieval.search import Filters
+
+    cfg = load_config(Path("configs/final/test-baseline-gemini-flash-lite.yaml"))
+    entries = {}
+    for (arm, cond, (_, item, lang)), (_, fid, flag, cited, ids) in contexts.items():
+        if arm != "none" or cond == "R0":
+            continue
+        key = (cond, item, lang)
+        record = (fid, flag, cited, tuple(ids))
+        if entries.setdefault(key, record) != record:
+            raise ValueError(f"Retrieval differs between models for {key}")
+    groups = []
+    for cond in ("R1", "R2", "R3"):
+        selected = [
+            (fid, lang, n, c, ids)
+            for (mode, _, lang), (fid, n, c, ids) in entries.items()
+            if mode == cond
+        ]
+        if len(selected) != 168:
+            raise ValueError("Expected 56 items in three languages per condition")
+        groups.append([cond, *overlap((n, c) for _, _, n, c, _ in selected)])
+        if cond != "R3":
+            continue
+        for lang in cfg.languages:
+            groups.append(
+                [lang, *overlap((n, c) for _, language, n, c, _ in selected if language == lang)]
+            )
+        groups.append(
+            [
+                "Without disputed pair",
+                *overlap((n, c) for f, _, n, c, _ in selected if f not in DISPUTED),
+            ]
+        )
+        unique = {(f, ids): (n, c) for f, _, n, c, ids in selected}
+        groups.append(["Distinct fact + ordered context", *overlap(unique.values())])
+        for scheme in sorted({facts[f].scheme for f, _, _, _, _ in selected}):
+            groups.append(
+                [
+                    f"Without {scheme}",
+                    *overlap((n, c) for f, _, n, c, _ in selected if facts[f].scheme != scheme),
+                ]
+            )
+
+    recalls = {}
+    stress = []
+    items = select_items(cfg, Path.cwd(), True)
+    for _, item, lang, cond, _ in plan(cfg, items):
+        if cond != "R1":
+            continue
+        f = facts[item.fact_id]
+        gold = {e.chunk_id for e in f.current.evidence}
+        hits = ret.search(item.questions[lang], 8, Filters(language="en"))
+        if tuple(h.chunk.chunk_id for h in hits[:4]) != entries[(cond, item.item_id, lang)][3]:
+            raise ValueError("R1 ranking drift")
+        counts = recalls.setdefault(f.id, Counter())
+        counts["n"] += 1
+        for k in (4, 8):
+            counts[k] += any(h.chunk.chunk_id in gold for h in hits[:k])
+    mc = load_config(Path("configs/final/test-m-c-gemini-flash-lite.yaml"))
+    for mode, share in [
+        ("none", 0),
+        ("missing", 0.25),
+        ("wrong", 0.25),
+        ("missing", 1.0),
+        ("wrong", 1.0),
+    ]:
+        variants = mc.model_copy(update={"date_corruption": mode, "date_corruption_share": share})
+        expired = changed = 0
+        for model, item, lang, cond, pos in plan(mc, items):
+            original = contexts[("M-c", cond, (model, item.item_id, lang))][4]
+            chunks = select_context(ret, item, lang, cond, variants, pos).chunks
+            changed += [c.chunk_id for c in chunks] != original
+            expired += any(c.effective_to and c.effective_to < mc.as_of for c in chunks)
+        stress.append([mode, f"{share:.0%}", changed, expired])
+    return groups, "\n".join(
+        [
+            "# Retrieval measurement supplement",
+            "",
+            "Post hoc unless specified. No answer text, labels or judge calls are used.",
+            "Numeric means a parsed number equals the current target anywhere. Cited means a "
+            "retrieved chunk carries the benchmark's exact source reference. Neither establishes "
+            "semantic sufficiency. Each query counts once across answerers. Subsets below R3 "
+            "are R3 only. Repeated facts and sources make these descriptive counts.",
+            "",
+            md_table(
+                [
+                    "Set",
+                    "Queries or contexts",
+                    "Both",
+                    "Numeric only",
+                    "Cited only",
+                    "Neither",
+                    "Disagree",
+                ],
+                groups,
+            ),
+            "## R1 cited-chunk recall by fact",
+            "",
+            "Prespecified descriptive depths. Entries count queries retrieving at least one "
+            "curated current reference among the first k English passages. No answers at k=8.",
+            "",
+            md_table(
+                ["Fact", "Queries", "Hits at 4", "Hits at 8"],
+                [[f, c["n"], c[4], c[8]] for f, c in sorted(recalls.items())],
+            ),
+            "## Date corruption in version-filtered R1",
+            "",
+            "Retrieval only, 168 queries per scenario. Exploratory mask shares, seed 20261101. "
+            "The same chunk mask applies across queries. Missing removes both bounds. Wrong "
+            "reopens closed windows and closes open ones. Expired means at least one returned "
+            "chunk originally ended before 1 November 2026. Changed compares ordered IDs to "
+            "intact filtering. This does not estimate the effect on generated answers.",
+            "",
+            md_table(["Mask", "Target share", "Changed", "Contains expired"], stress),
+        ]
+    )
+
+
 def replay(tmp):
     frozen = json.loads(Path("data/benchmark/test/FROZEN.json").read_text())
     for name in ("facts.yaml", "processed/chunks.jsonl"):
@@ -78,6 +236,7 @@ def replay(tmp):
                 any(e.chunk_id in ids for e in refs),
                 ids,
             )
+    supplement = measurement(ret, facts, contexts)
     rows, evidence = [], {}
     answers = TABLES / "answers.csv"
     if sha256_file(answers) != "f1faac4fd7822bbf8aa011ece453c159e132ba4a1572a8f6b8d24414e7d805b6":
@@ -107,7 +266,7 @@ def replay(tmp):
             )
     if contexts:
         raise ValueError("Missing exported slots")
-    return rows, evidence
+    return rows, evidence, supplement
 
 
 def compare(pairs):
@@ -259,7 +418,7 @@ if __name__ == "__main__":
     parser.add_argument("--final", action="store_true", required=True)
     parser.parse_args()
     with TemporaryDirectory() as folder:
-        rows, evidence = replay(Path(folder))
+        rows, evidence, (groups, supplement) = replay(Path(folder))
         rebuilt = Path(folder) / "rebuilt"
         build_paper(rows, rebuilt, "PolicyDrift results (test split)")
         for path in [rebuilt / "results.md", *(rebuilt / "tables").glob("*")]:
@@ -267,3 +426,5 @@ if __name__ == "__main__":
                 raise ValueError(f"Published file differs: {path.name}")
         output = report(rows, evidence)
     Path("paper/audit.md").write_text(output, encoding="utf-8", newline="\n")
+    plot_overlap(groups)
+    Path("paper/measurement.md").write_text(supplement, encoding="utf-8", newline="\n")

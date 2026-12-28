@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 from policydrift.analysis.data import load_all, load_manifest
 from policydrift.analysis.report import write_csv
+from policydrift.bench.facts import load_facts
 from policydrift.bench.split import load_items
 from policydrift.experiments.prompts import format_passages
 from policydrift.retrieval.search import load_chunks
@@ -130,6 +131,35 @@ def prepare(root: Path, out: Path) -> None:
                 ]
             )
     (out / "contexts.key.json").write_text(json.dumps(contexts), encoding="utf8")
+    gold = {
+        f.id: {e.chunk_id for e in f.current.evidence} for f in load_facts(Path("data/facts.yaml"))
+    }
+    flags = {
+        (r.fact_id, tuple(m[-1])): r.has_current
+        for r, m in zip(rows, metadata, strict=True)
+        if r.condition == "R3" and r.mitigation == "none"
+    }
+    short = []
+    controls = {True: [], False: []}
+    for k in contexts:
+        fact, ids = k
+        if flags[k] != bool(gold[fact].intersection(ids)):
+            short.append(k)
+        else:
+            controls[flags[k]].append(k)
+    for stratum in controls.values():
+        short.extend(stratum[:4])
+    with (
+        (out / "contexts.csv").open(encoding="utf-8-sig", newline="") as full,
+        (out / "pilot.csv").open("w", encoding="utf-8-sig", newline="") as pilot,
+    ):
+        reader = csv.reader(full)
+        writer = csv.writer(pilot)
+        writer.writerow(next(reader))
+        for k, row in zip(contexts, reader, strict=True):
+            if k in short:
+                writer.writerow(row)
+    print("Evidence pilot", len(short))
     print("Unique evidence contexts", len(contexts))
     print("Original scoring decisions", Counter(m[0] for m in metadata))
     print("Unique question/answer combinations", len(unique))
