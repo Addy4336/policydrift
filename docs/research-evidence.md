@@ -1,5 +1,7 @@
 # PolicyDrift research evidence
 
+**Update** — [Publication audit and validation protocol](publication-audit.md) and [exploratory sensitivity tables](../paper/audit.md) supersede the earlier reconstruction limits below. The numeric flag does not establish that a passage supports the fact.
+
 **The draft branch includes the [held-out report](../paper/test/results.md) and a separate development audit.** This audit checked [feature/policy-evidence at 8556116](https://github.com/Addy4336/policydrift/tree/8556116a1de2c505cfde632ea05313094defcce7) and GitHub metadata through 2026-12-27 UTC.
 
 ## Final run status
