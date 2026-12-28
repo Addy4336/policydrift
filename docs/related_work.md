@@ -1,5 +1,7 @@
 # Related work and novelty check (Phase 0)
 
+For the measurement paper, see [Numerical presence versus policy evidence](measurement-literature.md). It revisits the novelty claims below in light of the held-out audit and later work on retrieval validity.
+
 - **Search date:** 2026-10-28
 - **Status:** for review
 - **Bibliography:** [references.bib](references.bib). 31 entries; 30 verified against arXiv/OpenAlex, 1 flagged as unpublished.
