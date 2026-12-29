@@ -193,7 +193,7 @@ def measurement(ret, facts, contexts):
     )
 
 
-def replay(tmp):
+def offline_inputs(tmp):
     frozen = json.loads(Path("data/benchmark/test/FROZEN.json").read_text())
     for name in ("facts.yaml", "processed/chunks.jsonl"):
         path = Path("data") / name
@@ -208,7 +208,12 @@ def replay(tmp):
     chunks = load_chunks(Path("data/processed/chunks.jsonl"))
     ret = Retriever(chunks, Offline(), EmbeddingCache(tmp, Offline.model))
     facts = {f.id: f for f in load_facts(Path("data/facts.yaml"))}
-    by_id = {c.chunk_id: c for c in chunks}
+    return ret, facts
+
+
+def replay(tmp):
+    ret, facts = offline_inputs(tmp)
+    by_id = {c.chunk_id: c for c in ret.chunks}
     contexts = {}
     _, runs = load_manifest(Path("paper/runs.test.yaml"))
     for run in runs:

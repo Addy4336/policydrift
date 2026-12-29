@@ -1,10 +1,12 @@
 # PolicyDrift
 
-[Measurement paper draft](paper/measurement-paper.md) · [Retrieval tables](paper/measurement.md) · [Source adjudication](docs/kcc-adjudication.md)
+[Measurement paper draft](paper/measurement-paper.md) · [Evidence checks](paper/evidence_checks.md) · [Retrieval tables](paper/measurement.md) · [Source adjudication](docs/kcc-adjudication.md)
 
 [Watch the local walkthrough](docs/policydrift-demo.webm) · [Review a policy change](docs/policy-updates.md) · [Inspect the research evidence](docs/research-evidence.md)
 
-The recording uses the production build and archived reports served locally. See the [publication audit](docs/publication-audit.md) for evidence checks, fact-level sensitivity and limits on mitigation claims. On the [held-out R3 comparison](paper/test/tables/h3_r3.md), the checker reduced stale answers from 6.9% to 1.6% over 189 matched pairs, with higher refusals and 2.2× token use. The [baseline](paper/test/tables/h1.md) missed the preregistered lower-bound criterion.
+In the [post hoc, exploratory audit](paper/evidence_checks.md), the original number parser and reference check each accepted 95/168 retrievals across both versions. Reading “Nil” and number words raised number matches to 113 and cut disagreement from 36 to 18. Independent passage judgments are unavailable. Excluding all three unresolved KCC changes leaves 13 disagreements in 150 queries.
+
+The recording uses the production build and archived reports served locally. See the [publication audit](docs/publication-audit.md) for evidence checks, fact-level sensitivity and limits on mitigation claims. On the [held-out R3 comparison](paper/test/tables/h3_r3.md), the checker reduced stale answers from 6.9% to 1.6% over 189 matched pairs, with higher refusals and 2.2× token use. In an exploratory fact-level sign test, five facts improved on net and none worsened (Holm-adjusted p = 0.0938). Tied facts contributed no sign. The [baseline](paper/test/tables/h1.md) missed the preregistered lower-bound criterion.
 
 
 **Do RAG agents answer from the rule they retrieved, or from the one they remember?**
@@ -34,7 +36,7 @@ Pre-registered hypotheses ([docs/preregistration.md](docs/preregistration.md), f
 - **H2:** this happens more in Hindi and Gujarati than in English.
 - **H3:** mitigations reduce it, at different cost and latency.
 
-**Benchmark (PolicyDrift-Bench).** 42 rule changes across 14 schemes (income tax, GST, MSP, PM Mudra, PM SVANidhi, PM Ujjwala, PMAY-Urban, KCC and others). 85 human-verified items, each asked in en, hi and gu (255 questions). The split is by scheme, and the test split is frozen and checksummed. The loader refuses to return it without an explicit `--final` flag.
+**Benchmark (PolicyDrift-Bench).** 42 benchmark facts from 13 of the 14 registered schemes (income tax, GST, MSP, PM Mudra, PM SVANidhi, PM Ujjwala, PMAY-Urban, KCC and others). 85 items reviewed by one person, each asked in en, hi and gu (255 questions). The split is by scheme, and the test split is frozen and checksummed. The loader refuses to return it without an explicit `--final` flag.
 
 **Conditions.** R0 no retrieval; R1 standard top-k RAG over all versions; R2 current version only; R3 both versions with effective dates; R4 both versions without dates. **Mitigations:** M-a1 date-stamped prompt, M-a2 validity statement, M-b conflict-checker agent, M-c version-filtered retrieval.
 
