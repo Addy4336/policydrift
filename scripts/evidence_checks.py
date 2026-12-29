@@ -196,14 +196,27 @@ def check(text, fact, terms):
     return digit, word, unit, entity
 
 
-def interval(rows):
+def resample(rows, *, coverage=False):
     counts = defaultdict(Counter)
     for cluster, x, y in rows:
-        counts[cluster][x != y] += 1
-    arr = np.array([(c[True], c.total()) for c in counts.values()])
+        counts[cluster]["hits"] += int(x) - int(y) if coverage else int(x != y)
+        counts[cluster]["n"] += 1
+    arr = np.array([(c["hits"], c["n"]) for c in counts.values()])
     rng = np.random.default_rng(20261229)
     hits, n = arr[rng.integers(len(arr), size=(10000, len(arr)))].sum(1).T
-    return np.percentile(100 * hits / n, [2.5, 97.5])
+    return 100 * hits / n
+
+
+def interval(rows):
+    return np.percentile(resample(rows), [2.5, 97.5])
+
+
+def collision_rates(collisions, kind):
+    return sorted(
+        100 * w / n
+        for _, k, n, _, w in collisions
+        if (k if k in ("inr", "percent") else "counts") == kind
+    )
 
 
 def table(rows):
@@ -386,6 +399,7 @@ def generate(ret, facts, review):
                 logs[row["item_id"], row["language"], row["condition"]].append(
                     (json.loads(line)[4], row["label"])
                 )
+    languages = defaultdict(list)
     queries = defaultdict(list)
     depths = defaultdict(list)
     lexical = lexical_ranker(en)
@@ -405,6 +419,8 @@ def generate(ret, facts, review):
             if any(flags(f, i)[0] for i in ids) != _states(ctx, item.current.value):
                 raise ValueError("Parser drift")
             queries[split, cond].append((f, ids, labels))
+            if split == "test" and cond == "R3":
+                languages[lang].append((f, ids, labels))
             if split == "test" and cond == "R1":
                 q = item.questions[lang]
                 ranked = [h.chunk.chunk_id for h in ret.search(q, 20, Filters(language="en"))]
@@ -459,9 +475,28 @@ def generate(ret, facts, review):
     base = queries["test", "R3"]
     unique = {(f, frozenset(ids)): (f, ids, labs) for f, ids, labs in base}
     out.append("## R3 sensitivity and automatic answer labels")
+    diff = resample(pairs(base, 0), coverage=True)
+    lo, hi = np.percentile(diff, [2.5, 97.5])
+    out.append(
+        f"Digits minus reference coverage, fact bootstrap 95% interval {lo:.1f} to "
+        f"{hi:.1f} points. Exact ties in {np.mean(diff == 0):.1%} of draws."
+    )
     slices = []
     for label, subset in [
         ("All", base),
+        *sorted(languages.items()),
+        *(
+            (f"Without {scheme}", [r for r in base if facts[r[0]].scheme != scheme])
+            for scheme in sorted({facts[f].scheme for f, _, _ in base} - {"kcc-miss"})
+        ),
+        (
+            "Without two disputed KCC amounts",
+            [
+                r
+                for r in base
+                if r[0] not in {"kcc-short-term-loan-limit", "kcc-fisheries-allied-limit"}
+            ],
+        ),
         ("Without KCC", [r for r in base if facts[r[0]].scheme != "kcc-miss"]),
     ]:
         for m in (0, 1):
@@ -474,20 +509,24 @@ def generate(ret, facts, review):
     ]:
         for m, matcher in enumerate(["digits", "words", "reference"]):
             labels = Counter()
-            for (_, x, y), (_, _, ls) in zip(pairs(group, min(m, 1)), group, strict=True):
+            selected = set()
+            for (fact, x, y), (_, _, ls) in zip(pairs(group, min(m, 1)), group, strict=True):
                 if y if m == 2 else x:
+                    selected.add(fact)
                     labels.update(label for _, label in ls)
             sensitivity.append(
                 [
                     name,
                     matcher,
+                    len(selected),
                     labels.total(),
                     *[labels[k] for k in ("current", "outdated", "refusal", "other")],
                 ]
             )
     out.append(
         md_table(
-            ["Group", "Filter", "Answers", "Current", "Stale", "Refusal", "Other"], sensitivity
+            ["Group", "Filter", "Facts", "Answers", "Current", "Stale", "Refusal", "Other"],
+            sensitivity,
         )
     )
     out.append(
@@ -521,6 +560,11 @@ def generate(ret, facts, review):
             [f, v.kind, len(other), *(sum(flags(f, i)[m] for i in other) for m in (0, 1))]
         )
     out.append(md_table(["Fact", "Kind", "Other tagged passages", "Digits", "Words"], collisions))
+    for kind in ("inr", "counts", "percent"):
+        rates = collision_rates(collisions, kind)
+        out.append(
+            f"Median words match for {kind} ({len(rates)} facts) is {np.median(rates):.1f}%."
+        )
     depth = []
     for k, group in depths.items():
         for m, n in enumerate(["digits", "words"]):
@@ -582,11 +626,7 @@ def figure(depth, collisions, queries, pairs):
     b.legend(frameon=False)
     b.set(title="R1 disagreement (%)", xlabel="Depth k")
     for i, kind in enumerate(["inr", "percent", "counts"]):
-        vals = sorted(
-            100 * w / n
-            for _, k, n, _, w in collisions
-            if (k if k in ("inr", "percent") else "counts") == kind
-        )
+        vals = collision_rates(collisions, kind)
         c.scatter(i + np.linspace(-0.18, 0.18, len(vals)), vals, color="#007b87", s=12)
         c.hlines(np.median(vals), i - 0.25, i + 0.25, color="#b84911")
     c.set_xticks(range(3), ["Rupees", "Percent", "Counts"])

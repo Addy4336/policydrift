@@ -1,4 +1,4 @@
-from scripts.evidence_checks import interval, table, words
+from scripts.evidence_checks import interval, resample, table, words
 
 
 def test_word_quantities():
@@ -19,3 +19,11 @@ def test_all_agree():
     rows = [("f", True, True), ("g", False, False)]
     assert table(rows) == [1, 0, 0, 1]
     assert list(interval(rows)) == [0, 0]
+
+
+def test_coverage_resamples_whole_facts_with_sign():
+    rows = [("a", True, False), ("a", False, True)]
+    assert set(resample(rows, coverage=True)) == {0}
+    assert set(resample(rows[:1], coverage=True)) == {100}
+    assert set(resample(rows[1:], coverage=True)) == {-100}
+    assert list(interval(rows)) == [100, 100]

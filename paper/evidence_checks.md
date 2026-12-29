@@ -47,21 +47,43 @@ One query per item and language. Matchers are cumulative. Unit cues are heuristi
 
 ## R3 sensitivity and automatic answer labels
 
+Digits minus reference coverage, fact bootstrap 95% interval -17.3 to 15.8 points. Exact ties in 3.2% of draws.
+
 | Test queries | Matcher | Both | Number only | Ref only | Neither |
 |---|---|---|---|---|---|
 | All | digits | 77 | 18 | 18 | 55 |
 | All | words | 95 | 18 | 0 | 55 |
+| en | digits | 27 | 5 | 6 | 18 |
+| en | words | 33 | 5 | 0 | 18 |
+| gu | digits | 24 | 7 | 6 | 19 |
+| gu | words | 30 | 7 | 0 | 19 |
+| hi | digits | 26 | 6 | 6 | 18 |
+| hi | words | 32 | 6 | 0 | 18 |
+| Without gst | digits | 59 | 9 | 12 | 55 |
+| Without gst | words | 71 | 9 | 0 | 55 |
+| Without income-tax-new-regime | digits | 43 | 14 | 12 | 54 |
+| Without income-tax-new-regime | words | 55 | 14 | 0 | 54 |
+| Without msp-kharif | digits | 77 | 18 | 18 | 31 |
+| Without msp-kharif | words | 95 | 18 | 0 | 31 |
+| Without msp-rabi | digits | 77 | 18 | 18 | 31 |
+| Without msp-rabi | words | 95 | 18 | 0 | 31 |
+| Without nmmss | digits | 71 | 18 | 18 | 55 |
+| Without nmmss | words | 89 | 18 | 0 | 55 |
+| Without scss-mis | digits | 65 | 18 | 12 | 55 |
+| Without scss-mis | words | 77 | 18 | 0 | 55 |
+| Without two disputed KCC amounts | digits | 75 | 14 | 18 | 49 |
+| Without two disputed KCC amounts | words | 93 | 14 | 0 | 49 |
 | Without KCC | digits | 70 | 13 | 18 | 49 |
 | Without KCC | words | 88 | 13 | 0 | 49 |
 
-| Group | Filter | Answers | Current | Stale | Refusal | Other |
-|---|---|---|---|---|---|---|
-| All | digits | 190 | 144 | 13 | 26 | 7 |
-| All | words | 226 | 179 | 13 | 26 | 8 |
-| All | reference | 190 | 174 | 8 | 0 | 8 |
-| Without KCC | digits | 166 | 125 | 8 | 26 | 7 |
-| Without KCC | words | 202 | 160 | 8 | 26 | 8 |
-| Without KCC | reference | 176 | 160 | 8 | 0 | 8 |
+| Group | Filter | Facts | Answers | Current | Stale | Refusal | Other |
+|---|---|---|---|---|---|---|---|
+| All | digits | 17 | 190 | 144 | 13 | 26 | 7 |
+| All | words | 20 | 226 | 179 | 13 | 26 | 8 |
+| All | reference | 19 | 190 | 174 | 8 | 0 | 8 |
+| Without KCC | digits | 14 | 166 | 125 | 8 | 26 | 7 |
+| Without KCC | words | 17 | 202 | 160 | 8 | 26 | 8 |
+| Without KCC | reference | 17 | 176 | 160 | 8 | 0 | 8 |
 
 | Distinct fact and unordered IDs | Both | Number only | Ref only | Neither |
 |---|---|---|---|---|
@@ -118,6 +140,12 @@ R3 macro average over facts (digits, words), unordered sets: 11.5%, 14.9%
 | tds-senior-interest-threshold | inr | 204 | 4 | 7 |
 | updated-return-years | years | 204 | 13 | 18 |
 | charitable-trust-registration-years | years | 204 | 10 | 10 |
+
+Median words match for inr (27 facts) is 0.4%.
+
+Median words match for counts (7 facts) is 7.6%.
+
+Median words match for percent (8 facts) is 10.4%.
 
 ## R1 depth
 
