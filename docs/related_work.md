@@ -8,7 +8,7 @@ For the measurement paper, see [Numerical presence versus policy evidence](measu
 
 ## TL;DR
 
-1. **Our exact angle is not published.** I found no paper or preprint that combines four things: (1) real successive versions of government rules, (2) current-only and both-versions retrieval conditions, (3) Hindi or Gujarati, and (4) a mitigation comparison that includes cost and latency.
+1. **Scope of the comparison.** PolicyDrift combines successive versions of Indian rules, current-only and both-version retrieval, Hindi and Gujarati questions, and mitigation costs. This targeted review cannot establish priority.
 2. **The area around it filled up in 2026.** Since May 2026 there have been four legal-temporal RAG preprints: German statutes, French tax law, and two on Chinese law. There is also *Stale-Document Poisoning*, which uses real knowledge reversals, including in law and platform policy. On their own, "LLMs give outdated legal answers" and "version-filtered retrieval fixes it" are no longer new claims.
 3. **The open gap is language.** No study of temporal or real-change knowledge conflict covers Hindi or Gujarati. None of the multilingual knowledge-conflict papers is temporal. The closest, CLEAR, uses deliberately false evidence in ten languages, and its only Indic language is Bengali.
 4. **A warning for H1.** When only the current version is retrieved, prior work finds that strong models mostly follow it in English: up-to-date evidence was followed in 97–100% of trials in *Stale-Document Poisoning*. The outdated-answer effect is more likely to show up in four places: when both versions are in context, in low-resource languages, under cross-lingual retrieval, and in small open models.
@@ -139,7 +139,7 @@ Our study is in the stale direction, for questions about the *current* rule. The
 - **(b) Verify-and-revise.** CoVe is the general pattern. I found no paper that evaluates a conflict-checker agent for temporal rule conflicts specifically.
 - **(c) Version or time filtering.** Consistently strong across Old Friend, French tax, LegalSearch-R1, Re³ and VersionRAG.
 
-**No paper compares these three families head to head, and none reports token cost or latency.**
+Token use and uncached latency describe the cost of each intervention in this experiment. Differences in hardware, caching and providers limit comparisons across studies. For the separate question of how answer matching affects retrieval scores, see the [measurement review](measurement-literature.md), especially Najm et al. (2026).
 
 ## 5. Novelty matrix
 

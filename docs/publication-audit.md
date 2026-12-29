@@ -4,6 +4,16 @@
 
 Suggested title — *When a Number Matches the Wrong Rule: Auditing Evidence in Multilingual Policy RAG*.
 
+## Follow-up
+
+The [new controls](../paper/evidence_checks.md) extend the original audit below.
+Parsing English number words and Nil changes R3 disagreement from 36 to 18
+of 168 queries. There are 128 distinct ordered and 88 unordered fact-context
+combinations. After removing all three KCC comparisons, the 13 remaining
+number-only cases contributed 26 automatic refusals and no extra stale labels.
+The new date-mask study covers retrieval only. For passage review use the
+[blinded protocol](judgments.md) separately from answer-label calibration.
+
 ## What we can defend
 
 We recovered the ten [manifest](../paper/runs.test.yaml) runs from the exact GitHub Actions cache for [52130060320](https://github.com/Addy4336/policydrift/actions/runs/52130060320). The original scored logs reproduce all 2,688 exported slots, eight Markdown tables and the combined report byte for byte, including timing. The independent script supplied by the author reproduced the same tables except timing using only the earlier public export and seeds. These are replays of one experiment. No new inference or independent model replication occurred.
