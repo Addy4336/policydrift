@@ -16,12 +16,13 @@ import re
 import time
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import httpx
 
 from policydrift.citations.validate import cited_ids, normalise_markers
 from policydrift.retrieval.search import load_chunks
-from policydrift.scoring.numbers import normalise_digits
+from policydrift.scoring.numbers import extract_numbers, normalise_digits
 
 CASES = [
     # id, kind, language, as_of, question, expected (substring forms), note
@@ -163,6 +164,58 @@ CASES = [
 ]
 
 
+def failures(row: dict[str, Any]) -> list[str]:
+    """Separate expected literal hits from the checks a user sees."""
+    if row["error"] or row["status"] != 200:
+        return [row["error"] or "http"]
+    issues = []
+    script = {"hi": "[अ-ह]", "gu": "[અ-હ]", "en": "[a-zA-Z]"}[row["language"]]
+    if not re.search(script, row["answer"]):
+        issues.append("missing_requested_script")
+    if row["as_of"] and row["resolved_as_of"] != row["as_of"]:
+        issues.append("date_mismatch")
+    if row["invalid_sources"]:
+        issues.append("invalid_sources")
+    checks = row["checks"] or {}
+    numbers = checks.get("numbers") or []
+    if row["kind"] == "out-of-scope":
+        if numbers or extract_numbers(row["answer"]):
+            issues.append("numeric_decline")
+        if not row["declined"] or any(
+            row[k] for k in ("citations", "rule_versions", "conflicts", "markers")
+        ):
+            issues.append("unsafe_decline")
+        return issues
+    if row["declined"] or not row["expected_found"] or not row["markers"]:
+        issues.append("missing_cited_answer")
+    if not checks.get("citations_valid") or checks.get("uncited") or checks.get("invalid_markers"):
+        issues.append("citation_check")
+    expected = {v for match in row["expected_found"] for v in extract_numbers(match)}
+    verified = {
+        v
+        for n in numbers
+        if n.get("verified") is True
+        for v in extract_numbers(str(n.get("value", "")))
+    }
+    if not expected.intersection(verified) or any(n.get("verified") is not True for n in numbers):
+        issues.append("unverified_figure")
+    issues.extend(checks.get("qualifier_issues", []))
+    return issues
+
+
+def checkpoint(out: Path, log: list[dict[str, Any]]) -> None:
+    temp = out.with_suffix(out.suffix + ".tmp")
+    temp.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # A sync client or reader on Windows may briefly hold the destination open.
+    for delay in (0.1, 0.3, 0.6):
+        try:
+            temp.replace(out)
+            return
+        except PermissionError:
+            time.sleep(delay)
+    temp.replace(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", default="https://policydrift-api.vercel.app")
@@ -216,7 +269,7 @@ def main() -> None:
                 or (chunk.effective_to and day > chunk.effective_to)
             ):
                 invalid_sources.append(marker)
-        entry = {
+        entry: dict[str, Any] = {
             "id": cid,
             "kind": kind,
             "language": lang,
@@ -242,33 +295,16 @@ def main() -> None:
             "warnings": d.get("warnings"),
             "expected_found": found,
         }
+        entry["failures"] = failures(entry)
         log.append(entry)
-        out = Path(args.out)
-        temp = out.with_suffix(out.suffix + ".tmp")
-        temp.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        temp.replace(out)
+        checkpoint(Path(args.out), log)
+        if entry["failures"]:
+            print(f"{cid} needs review: {', '.join(entry['failures'])}")
         rv = ", ".join(f"{v['scheme']}:{v['version']}" for v in d.get("rule_versions") or [])
         print(
             f"{cid} [{lang}] {status} {entry['seconds']}s | {rv} | match={bool(found) if expect else '-'}\n    {ans[:260]}\n"
         )
-    if any(
-        row["error"]
-        or row["invalid_sources"]
-        or (
-            row["kind"] == "out-of-scope"
-            and (
-                row["declined"] is not True
-                or row["citations"]
-                or row["rule_versions"]
-                or row["conflicts"]
-            )
-        )
-        or (
-            row["kind"] != "out-of-scope"
-            and (row["declined"] or not row["expected_found"] or not row["markers"])
-        )
-        for row in log
-    ):
+    if any(row["failures"] for row in log):
         raise SystemExit(1)
 
 

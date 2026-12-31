@@ -19,7 +19,7 @@ import shutil
 import time
 from collections import OrderedDict
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from threading import Lock
 from typing import Any, Literal
@@ -46,12 +46,17 @@ from policydrift.retrieval.embed import (
 from policydrift.retrieval.search import Filters, Retriever, load_chunks
 from policydrift.scoring.numbers import extract_numbers
 
+# Policy dates follow Indian civil time even when a serverless worker runs in UTC.
+IST = timezone(timedelta(hours=5, minutes=30))
+
 Language = Literal["en", "hi", "gu"]
 
 PROMPT = (
     "Use the passages below to answer. After every figure or rule you state, cite the passage "
     "it comes from in square brackets, for example [1] or [2]. Use only these passages; do not "
-    "guess.\n"
+    "guess. Cite each sentence containing a number separately, even when repeating a "
+    "figure. Omit unrelated figures, additional tranches and historical comparisons unless "
+    "requested. Keep the answer concise and preserve all applicable conditions.\n"
     "- If the question assumes an unsupported figure or change, check whether the passages "
     "give the actual rule for the scheme and category asked about. If they do, lead with that "
     "rule, its eligibility conditions and citations. Then explain that the premise is unsupported. "
@@ -64,7 +69,12 @@ PROMPT = (
     "- Reserve NO_ANSWER: for questions the passages cannot answer at all. After this marker, "
     "give a one-sentence refusal without figures or citations.\n\n"
     "{passages}\n\nQuestion: {question}\n\n"
-    "Write the whole reply in {language_name}."
+    "Write the whole reply in {language_name}. Answer the question directly in at most three "
+    "sentences unless a list is requested. Cite each factual sentence. Never repeat an "
+    "unsupported amount from the question. For a maximum loan, cite the repayment requirement "
+    "for the highest tier if present. Include holding periods that determine the "
+    "applicable rate, even if not asked. Do not "
+    "infer eligibility from uptake statistics or an inclusive boundary from a bare duration."
 )
 TRANSLATE_SYSTEM = (
     "Translate the user's question about an Indian government scheme into English. Keep scheme "
@@ -95,6 +105,11 @@ NO_ANSWER_HINTS = (
 # Interface messages in the question's language (Hindi and Gujarati need a native review).
 MESSAGES: dict[str, dict[str, str]] = {
     "en": {
+        "decline": "I could not verify an answer from these sources.",
+        "kcc_conflict": (
+            "The archive cannot reliably distinguish the KCC loan limit from the interest "
+            "subsidy ceiling. Confirm the applicable limit with the lender."
+        ),
         "gold_boundary": (
             "Check the holding-period boundary. The reviewed gold passage gives a "
             "duration. Verify whether exactly 24 months qualifies before relying on "
@@ -121,6 +136,11 @@ MESSAGES: dict[str, dict[str, str]] = {
         "newer": "A newer version ({v}) takes effect from {start}.",
     },
     "hi": {
+        "decline": "इन स्रोतों से उत्तर की पुष्टि नहीं हो सकी।",
+        "kcc_conflict": (
+            "इन स्रोतों से केसीसी ऋण सीमा और ब्याज सब्सिडी की सीमा का अंतर स्पष्ट नहीं है। "
+            "लागू सीमा की पुष्टि बैंक से करें।"
+        ),
         "gold_boundary": (
             "धारण अवधि की सीमा जाँचें। सोने के बारे में अंश में अवधि दी गई है। ठीक 24 "
             "महीने होने पर कौन सा नियम लागू होगा, इसकी पुष्टि करें।"
@@ -142,6 +162,11 @@ MESSAGES: dict[str, dict[str, str]] = {
         "newer": "नया संस्करण ({v}) {start} से लागू होता है।",
     },
     "gu": {
+        "decline": "આ સ્રોતોમાંથી જવાબની પુષ્ટિ થઈ શકી નથી.",
+        "kcc_conflict": (
+            "આ સ્રોતોમાં કિસાન ક્રેડિટ કાર્ડની લોન મર્યાદા અને વ્યાજ સહાયની મર્યાદા "
+            "વચ્ચેનો તફાવત સ્પષ્ટ નથી. લાગુ મર્યાદા માટે બેંક સાથે તપાસ કરો."
+        ),
         "gold_boundary": (
             "ધારણ અવધિની મર્યાદા તપાસો. સોના વિશેના અંશમાં અવધિ આપેલી છે. બરાબર 24 "
             "મહિના થાય ત્યારે કયો નિયમ લાગુ પડે છે તેની પુષ્ટિ કરો."
@@ -329,7 +354,7 @@ class DemoService:
         return "confirmed", None
 
     def schemes(self, today: date | None = None) -> list[dict[str, Any]]:
-        day = today or date.today()
+        day = today or datetime.now(IST).date()
         return [
             {
                 "id": sid,
@@ -391,7 +416,7 @@ class DemoService:
         return shown, others
 
     def ask(self, question: str, language: Language, as_of: date | None = None) -> dict[str, Any]:
-        day = as_of or date.today()
+        day = as_of or datetime.now(IST).date()
         question = question.strip()
         started = time.monotonic()
         query = self.search_query(question, language)
@@ -402,7 +427,6 @@ class DemoService:
         model_used = self.model_id
         if not shown:
             answer, cached = m["no_passage"], False
-            warnings.append(m["no_passage"])
         else:
             request = LLMRequest(
                 provider=self.provider,
@@ -444,18 +468,29 @@ class DemoService:
         # A reply that says the premise is unsupported but states figures from the passages is a
         # correction, not a decline, even when the model forgot to cite: keep its sources so the
         # missing citations show as a warning instead of hiding the evidence.
-        states_figures = bool(extract_numbers(strip_markers(answer)))
+        figures = extract_numbers(strip_markers(answer))
+        # The v2 release conflates two limits. See docs/kcc-adjudication.md.
+        disputed = bool(
+            shown
+            and shown[0].scheme == "kcc-miss"
+            and shown[0].version == "v2"
+            and 500_000 in figures
+        )
         declined = (
-            not shown or answer_marked_declined or (says_no and not cited and not states_figures)
+            not shown
+            or disputed
+            or answer_marked_declined
+            or (says_no and not cited and not figures)
         )
         if declined:
-            warnings = (
-                [m["not_covered"].format(n=len(self.registry))] if shown else [m["no_passage"]]
-            )
-            # A refusal can still contain an uncited correction after NO_ANSWER.
-            # Once sources are hidden, show only the localized coverage message.
-            if cited or (answer_marked_declined and states_figures):
-                answer = warnings[0]
+            # Provider refusals can switch languages or repeat unsupported figures.
+            answer = m["decline"]
+            if disputed:
+                warnings = [m["kcc_conflict"]]
+            elif shown:
+                warnings = [m["not_covered"].format(n=len(self.registry))]
+            else:
+                warnings = [m["no_passage"]]
             cited = []
             report = validate(answer, [], says_no_answer=True)
             shown, others = [], []
