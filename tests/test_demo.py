@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -172,7 +172,7 @@ def test_no_answer_token_is_detected_and_stripped() -> None:
         text="NO_ANSWER: આપેલ કોઈપણ પાસેજમાં આ નથી.", provider="groq", model="m"
     )
     out = svc.ask("Shipping rules 2026?", "gu", date(2026, 11, 1))
-    assert out["declined"] and out["answer"].startswith("આપેલ") and out["rule_versions"] == []
+    assert out["declined"] and "પુષ્ટિ" in out["answer"] and out["rule_versions"] == []
 
 
 def test_no_evidence_is_a_decline() -> None:
@@ -395,3 +395,46 @@ def test_offline_report_includes_cache_misses_and_failures() -> None:
     assert report["failed_model_attempts"] == {"generation": 1}
     for label in ["all_cached", "uncached", "mixed", "no_completion", "failed"]:
         assert report["latency_ms"][label] == {"n": 1, "p50": 12.5, "p95": 12.5}
+
+
+def test_english_provider_refusal_is_localised() -> None:
+    svc, client = _service()
+    client.complete = lambda request: LLMResponse(  # type: ignore[method-assign]
+        text="The provided passages do not contain information about the Census Rules.",
+        provider="groq",
+        model="m",
+    )
+    for lang, word in (("hi", "पुष्टि"), ("gu", "પુષ્ટિ")):
+        result = svc.ask("Census rules?", lang, date(2026, 11, 1))  # type: ignore[arg-type]
+        assert result["declined"] and word in result["answer"]
+        assert not result["citations"] and not result["checks"]["numbers"]
+
+
+def test_disputed_kcc_amount_is_withheld_only_for_affected_version(monkeypatch: Any) -> None:
+    svc, client = _service()
+    client.complete = lambda request: LLMResponse(  # type: ignore[method-assign]
+        text="The ceiling is Rs 5 lakh [1].", provider="groq", model="m"
+    )
+    chunk = NEW.model_copy(update={"scheme": "kcc-miss", "text": "Rs 5 lakh"})
+    monkeypatch.setattr(svc, "retrieve", lambda *args: ([chunk], []))
+    result = svc.ask("Interest subsidy ceiling?", "en")
+    assert result["declined"] and "5 lakh" not in result["answer"]
+    assert not result["citations"] and "KCC" in result["warnings"][0]
+    chunk = chunk.model_copy(update={"scheme": "pm-mudra"})
+    assert not svc.ask("Loan limit?", "en")["declined"]
+
+
+def test_api_default_day_follows_india_at_utc_year_boundary(monkeypatch: Any) -> None:
+    from policydrift.demo import service
+
+    class Clock:
+        @staticmethod
+        def now(tz: Any) -> datetime:
+            return datetime(2026, 12, 31, 20, tzinfo=UTC).astimezone(tz)
+
+    monkeypatch.setattr(service, "datetime", Clock)
+    svc, _ = _service()
+    assert svc.ask("First SVANidhi loan?", "en")["as_of"] == "2027-01-01"
+    assert svc.schemes() == svc.schemes(date(2027, 1, 1))
+    explicit = date(2024, 1, 1)
+    assert svc.ask("First SVANidhi loan?", "en", explicit)["as_of"] == explicit.isoformat()
