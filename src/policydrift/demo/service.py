@@ -72,7 +72,8 @@ PROMPT = (
     "Write the whole reply in {language_name}. Answer the question directly in at most three "
     "sentences unless a list is requested. Cite each factual sentence. Never repeat an "
     "unsupported amount from the question. For a maximum loan, cite the repayment requirement "
-    "for the highest tier if present. For a rate, omit holding periods unless asked. Do not "
+    "for the highest tier if present. Include holding periods that determine the "
+    "applicable rate, even if not asked. Do not "
     "infer eligibility from uptake statistics or an inclusive boundary from a bare duration."
 )
 TRANSLATE_SYSTEM = (

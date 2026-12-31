@@ -22,7 +22,7 @@ import httpx
 
 from policydrift.citations.validate import cited_ids, normalise_markers
 from policydrift.retrieval.search import load_chunks
-from policydrift.scoring.numbers import normalise_digits
+from policydrift.scoring.numbers import extract_numbers, normalise_digits
 
 CASES = [
     # id, kind, language, as_of, question, expected (substring forms), note
@@ -176,7 +176,11 @@ def failures(row: dict[str, Any]) -> list[str]:
         issues.append("date_mismatch")
     if row["invalid_sources"]:
         issues.append("invalid_sources")
+    checks = row["checks"] or {}
+    numbers = checks.get("numbers") or []
     if row["kind"] == "out-of-scope":
+        if numbers or extract_numbers(row["answer"]):
+            issues.append("numeric_decline")
         if not row["declined"] or any(
             row[k] for k in ("citations", "rule_versions", "conflicts", "markers")
         ):
@@ -184,10 +188,16 @@ def failures(row: dict[str, Any]) -> list[str]:
         return issues
     if row["declined"] or not row["expected_found"] or not row["markers"]:
         issues.append("missing_cited_answer")
-    checks = row["checks"] or {}
     if not checks.get("citations_valid") or checks.get("uncited") or checks.get("invalid_markers"):
         issues.append("citation_check")
-    if not checks.get("numbers") or not all(n.get("verified") for n in checks["numbers"]):
+    expected = {v for match in row["expected_found"] for v in extract_numbers(match)}
+    verified = {
+        v
+        for n in numbers
+        if n.get("verified") is True
+        for v in extract_numbers(str(n.get("value", "")))
+    }
+    if not expected.intersection(verified) or any(n.get("verified") is not True for n in numbers):
         issues.append("unverified_figure")
     issues.extend(checks.get("qualifier_issues", []))
     return issues

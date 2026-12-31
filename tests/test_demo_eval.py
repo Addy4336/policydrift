@@ -21,9 +21,23 @@ def test_literal_match_alone_is_not_a_pass() -> None:
         declined=False,
         expected_found=["24"],
         markers=[1],
-        checks={"citations_valid": True, "numbers": [{"verified": True}]},
+        checks={"citations_valid": True, "numbers": [{"verified": True, "value": "24"}]},
     )
     assert failures(row) == []
+    assert "unverified_figure" in failures({**row, "expected_found": ["20"]})
+    assert (
+        failures(
+            {
+                **row,
+                "expected_found": ["10 lakh"],
+                "checks": {
+                    "citations_valid": True,
+                    "numbers": [{"verified": True, "value": "10,00,000"}],
+                },
+            }
+        )
+        == []
+    )
     row["checks"] = {
         "citations_valid": True,
         "numbers": [{"verified": False}],
@@ -42,6 +56,7 @@ def test_wrong_script_in_decline() -> None:
         invalid_sources=[],
         kind="out-of-scope",
         declined=True,
+        checks={"numbers": []},
         citations=[],
         rule_versions=[],
         conflicts=[],
@@ -50,6 +65,8 @@ def test_wrong_script_in_decline() -> None:
     assert failures(row) == ["missing_requested_script"]
     row["answer"] = "उत्तर उपलब्ध नहीं है।"
     assert failures(row) == []
+    assert "numeric_decline" in failures({**row, "answer": "जुर्माना ₹50,000 है।"})
+    assert "numeric_decline" in failures({**row, "checks": {"numbers": [{"verified": False}]}})
 
 
 def test_checkpoint_retries_file_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
